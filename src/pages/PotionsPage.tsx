@@ -1,5 +1,13 @@
 import { useMemo, useState } from "react";
-import { ArrowDownAZ, ArrowUpAZ, LayoutGrid, List, Search, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowDownAZ,
+  ArrowUpAZ,
+  LayoutGrid,
+  List,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import { PotionCard } from "../components/PotionCard";
 import { getAllPotions } from "../data/queries";
 import { CATEGORY_LABELS, type PotionCategory, type PotionForm } from "../data/types";
@@ -50,7 +58,7 @@ export function PotionsPage() {
           potion.nameJa,
           potion.nameEn,
           potion.reading,
-          potion.minecraftId,
+          ...potion.effectId,
           potion.summary,
           potion.description,
         ]
@@ -96,8 +104,18 @@ export function PotionsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="名前・英語名・効果で検索..."
-              className="w-full rounded-[6px] border border-outline-variant bg-surface-low py-2 pl-9 pr-3 text-[14px] text-text-primary placeholder:text-outline focus:border-accent-primary focus:outline-none"
+              className="w-full rounded-[6px] border border-outline-variant bg-surface-low py-2 pl-9 pr-10 text-[14px] text-text-primary placeholder:text-outline focus:border-accent-primary focus:outline-none"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="検索条件をクリア"
+                className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[5px] text-text-secondary transition-colors duration-120 hover:bg-surface-high hover:text-text-primary"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
 
           {/* 容器切替 */}

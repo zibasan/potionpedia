@@ -7,7 +7,7 @@ export const potions: Potion[] = [
   // ===== 基本ポーション =====
   {
     id: "water",
-    minecraftId: "minecraft:water",
+    effectId: [],
     edition: EDITION,
     version: VERSION,
     nameJa: "水入り瓶",
@@ -34,7 +34,7 @@ export const potions: Potion[] = [
   },
   {
     id: "awkward",
-    minecraftId: "minecraft:awkward",
+    effectId: [],
     edition: EDITION,
     version: VERSION,
     nameJa: "奇妙なポーション",
@@ -61,7 +61,7 @@ export const potions: Potion[] = [
   },
   {
     id: "mundane",
-    minecraftId: "minecraft:mundane",
+    effectId: [],
     edition: EDITION,
     version: VERSION,
     nameJa: "ありふれたポーション",
@@ -88,7 +88,7 @@ export const potions: Potion[] = [
   },
   {
     id: "thick",
-    minecraftId: "minecraft:thick",
+    effectId: [],
     edition: EDITION,
     version: VERSION,
     nameJa: "濃厚なポーション",
@@ -117,7 +117,7 @@ export const potions: Potion[] = [
   // ===== 強化・補助ポーション =====
   {
     id: "swiftness",
-    minecraftId: "minecraft:swiftness",
+    effectId: ["minecraft:speed"],
     edition: EDITION,
     version: VERSION,
     nameJa: "俊敏のポーション",
@@ -161,7 +161,7 @@ export const potions: Potion[] = [
   },
   {
     id: "leaping",
-    minecraftId: "minecraft:leaping",
+    effectId: ["minecraft:jump_boost"],
     edition: EDITION,
     version: VERSION,
     nameJa: "跳躍のポーション",
@@ -205,7 +205,7 @@ export const potions: Potion[] = [
   },
   {
     id: "strength",
-    minecraftId: "minecraft:strength",
+    effectId: ["minecraft:strength"],
     edition: EDITION,
     version: VERSION,
     nameJa: "力のポーション",
@@ -249,7 +249,7 @@ export const potions: Potion[] = [
   },
   {
     id: "healing",
-    minecraftId: "minecraft:healing",
+    effectId: ["minecraft:instant_health"],
     edition: EDITION,
     version: VERSION,
     nameJa: "治癒のポーション",
@@ -285,7 +285,7 @@ export const potions: Potion[] = [
   },
   {
     id: "regeneration",
-    minecraftId: "minecraft:regeneration",
+    effectId: ["minecraft:regeneration"],
     edition: EDITION,
     version: VERSION,
     nameJa: "再生のポーション",
@@ -326,7 +326,7 @@ export const potions: Potion[] = [
   },
   {
     id: "fire_resistance",
-    minecraftId: "minecraft:fire_resistance",
+    effectId: ["minecraft:fire_resistance"],
     edition: EDITION,
     version: VERSION,
     nameJa: "耐火のポーション",
@@ -360,7 +360,7 @@ export const potions: Potion[] = [
   },
   {
     id: "water_breathing",
-    minecraftId: "minecraft:water_breathing",
+    effectId: ["minecraft:water_breathing"],
     edition: EDITION,
     version: VERSION,
     nameJa: "水中呼吸のポーション",
@@ -393,7 +393,7 @@ export const potions: Potion[] = [
   },
   {
     id: "night_vision",
-    minecraftId: "minecraft:night_vision",
+    effectId: ["minecraft:night_vision"],
     edition: EDITION,
     version: VERSION,
     nameJa: "暗視のポーション",
@@ -426,7 +426,7 @@ export const potions: Potion[] = [
   },
   {
     id: "invisibility",
-    minecraftId: "minecraft:invisibility",
+    effectId: ["minecraft:invisibility"],
     edition: EDITION,
     version: VERSION,
     nameJa: "透明化のポーション",
@@ -459,7 +459,7 @@ export const potions: Potion[] = [
   },
   {
     id: "slow_falling",
-    minecraftId: "minecraft:slow_falling",
+    effectId: ["minecraft:slow_falling"],
     edition: EDITION,
     version: VERSION,
     nameJa: "低速落下のポーション",
@@ -495,7 +495,7 @@ export const potions: Potion[] = [
   // ===== 複合ポーション =====
   {
     id: "turtle_master",
-    minecraftId: "minecraft:turtle_master",
+    effectId: ["minecraft:resistance", "minecraft:slowness"],
     edition: EDITION,
     version: VERSION,
     nameJa: "タートルマスターのポーション",
@@ -541,7 +541,7 @@ export const potions: Potion[] = [
   // ===== 弱体・妨害ポーション =====
   {
     id: "poison",
-    minecraftId: "minecraft:poison",
+    effectId: ["minecraft:poison"],
     edition: EDITION,
     version: VERSION,
     nameJa: "毒のポーション",
@@ -582,7 +582,7 @@ export const potions: Potion[] = [
   },
   {
     id: "harming",
-    minecraftId: "minecraft:harming",
+    effectId: ["minecraft:instant_damage"],
     edition: EDITION,
     version: VERSION,
     nameJa: "負傷のポーション",
@@ -618,7 +618,7 @@ export const potions: Potion[] = [
   },
   {
     id: "slowness",
-    minecraftId: "minecraft:slowness",
+    effectId: ["minecraft:slowness"],
     edition: EDITION,
     version: VERSION,
     nameJa: "鈍化のポーション",
@@ -661,7 +661,7 @@ export const potions: Potion[] = [
   },
   {
     id: "weakness",
-    minecraftId: "minecraft:weakness",
+    effectId: ["minecraft:weakness"],
     edition: EDITION,
     version: VERSION,
     nameJa: "弱化のポーション",
@@ -699,13 +699,13 @@ export const potions: Potion[] = [
   // ===== 1.21 トライアルチャンバー系 =====
   {
     id: "wind_charged",
-    minecraftId: "minecraft:wind_charged",
+    effectId: ["minecraft:wind_charged"],
     edition: EDITION,
     version: VERSION,
     nameJa: "蓄風のポーション",
     nameEn: "Potion of Wind Charging",
     reading: "ちくふうのぽーしょん",
-    category: "other",
+    category: "debuff",
     color: "#BDC9FF",
     iconPath: "/images/potions/wind_charged.png",
     summary: "死亡時にウィンドチャージの爆発を発生させる。",
@@ -727,18 +727,18 @@ export const potions: Potion[] = [
   },
   {
     id: "oozing",
-    minecraftId: "minecraft:oozing",
+    effectId: ["minecraft:oozing"],
     edition: EDITION,
     version: VERSION,
-    nameJa: "スライムのポーション",
+    nameJa: "滲出のポーション",
     nameEn: "Potion of Oozing",
-    reading: "すらいむのぽーしょん",
-    category: "other",
+    reading: "しんしゅつのぽーしょん",
+    category: "debuff",
     color: "#99FFA3",
     iconPath: "/images/potions/oozing.png",
     summary: "死亡時に中サイズのスライムを2体召喚する。",
     description:
-      "1.21 で追加。スライム以外のエンティティがこの効果中に死亡すると、その場にサイズ2のスライムが2体出現する。",
+      "1.21 で追加。スライム以外のエンティティがこの効果中に死亡すると、その場に中サイズのスライムが2体出現する。",
     brewable: true,
     canExtend: false,
     canEnhance: false,
@@ -755,13 +755,13 @@ export const potions: Potion[] = [
   },
   {
     id: "infested",
-    minecraftId: "minecraft:infested",
+    effectId: ["minecraft:infested"],
     edition: EDITION,
     version: VERSION,
     nameJa: "虫食いのポーション",
     nameEn: "Potion of Infestation",
     reading: "むしくいのぽーしょん",
-    category: "other",
+    category: "debuff",
     color: "#8C9B8C",
     iconPath: "/images/potions/infested.png",
     summary: "ダメージを受けると確率でシルバーフィッシュが出現。",
@@ -783,18 +783,18 @@ export const potions: Potion[] = [
   },
   {
     id: "weaving",
-    minecraftId: "minecraft:weaving",
+    effectId: ["minecraft:weaving"],
     edition: EDITION,
     version: VERSION,
     nameJa: "巣張りのポーション",
     nameEn: "Potion of Weaving",
     reading: "すばりのぽーしょん",
-    category: "other",
+    category: "debuff",
     color: "#78695A",
     iconPath: "/images/potions/weaving.png",
     summary: "死亡時にクモの巣を設置し、クモの巣内の移動が速くなる。",
     description:
-      "1.21 で追加。この効果中に死亡すると周囲にクモの巣が2〜3個生成される。また効果中はクモの巣の中を通常より速く移動できる。",
+      "1.21 で追加。この効果を持つエンティティが死亡すると、その場にクモの巣が設置される。",
     brewable: true,
     canExtend: false,
     canEnhance: false,
@@ -810,19 +810,19 @@ export const potions: Potion[] = [
     ],
   },
   {
-    id: "infested",
-    minecraftId: "minecraft:infested",
+    id: "freezing",
+    effectId: ["minecraft:freezing"],
     edition: EDITION,
     version: VERSION,
     nameJa: "凍結のポーション",
     nameEn: "Potion of Freezing",
     reading: "とうけつのぽーしょん",
-    category: "other",
+    category: "debuff",
     color: "#8C9B8C",
     iconPath: "/images/potions/infested.png",
-    summary: "ダメージを受けると確率でシルバーフィッシュが出現。",
+    summary: "移動速度が低下し、徐々に凍結ダメージを受ける。",
     description:
-      "1.21 で追加。この効果を持つエンティティがダメージを受けると、10%の確率でシルバーフィッシュが1〜2体出現する。",
+      "26.4 で追加。この効果を受けると、移動速度が低下し徐々に凍結ダメージを受ける。革の防具を装備している場合には効果を受けない。",
     brewable: true,
     canExtend: false,
     canEnhance: false,
@@ -841,7 +841,7 @@ export const potions: Potion[] = [
   // ===== 醸造不可（参考データ） =====
   {
     id: "luck",
-    minecraftId: "minecraft:luck",
+    effectId: ["minecraft:luck"],
     edition: EDITION,
     version: VERSION,
     nameJa: "幸運のポーション",

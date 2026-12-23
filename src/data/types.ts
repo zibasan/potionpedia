@@ -32,7 +32,7 @@ export interface PotionVariantSpec {
 
 export interface Potion {
   id: string;
-  minecraftId: string;
+  effectId: string[];
   edition: Edition;
   version: string;
   nameJa: string;

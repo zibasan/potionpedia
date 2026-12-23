@@ -50,6 +50,19 @@ body {
   color: #e1e3e2;
 }
 
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
 #root {
   min-height: 100svh;
   display: flex;
@@ -94,4 +107,11 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #3d4947;
+}
+
+/* ブラウザ標準の search クリアボタンを非表示（カスタムボタンを使用） */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }
