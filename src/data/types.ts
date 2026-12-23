@@ -8,6 +8,26 @@ export type PotionTier = "base" | "extended" | "enhanced";
 
 export const ROMAN_NUMERAL = ["", "I", "II", "III", "IV", "V"];
 
+export const durationSec = (normal: number | null) => ({
+  normal,
+  splash: normal,
+  lingering: normal === null ? null : Math.floor(normal / 4),
+});
+
+export const formatDuration = (seconds: number | null): string => {
+  if (seconds === null) {
+    return "—";
+  }
+  if (seconds === 0) {
+    return "即時";
+  }
+
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+
+  return `${minutes.toString()}:${remainingSeconds.toString().padStart(2, "0")}`;
+};
+
 export type BrewingKind =
   | "base"
   | "effect"

@@ -1,4 +1,4 @@
-import { ROMAN_NUMERAL } from "../../types";
+import { ROMAN_NUMERAL, durationSec, formatDuration } from "../../types";
 import type { Potion } from "../../types";
 
 const EDITION = "java" as const;
@@ -33,8 +33,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: null, splash: null, lingering: null },
-        durationLabel: { normal: "—", splash: "—", lingering: "—" },
+        durationSec: durationSec(null),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -51,7 +57,7 @@ export const potions: Potion[] = [
     iconPath: "/images/potions/awkward.png",
     summary: "ほとんどの効果付きポーションのベース。",
     description:
-      "水入り瓶にネザーウォートを投入して作成する。飲んでも効果はないが、ほぼすべての効果付きポーションの土台となる。",
+      "水入り瓶にネザーウォートを投入すると醸造できる。飲んでも効果はない。ほぼすべての効果付きポーションのベースとなる。",
     brewable: true,
     canExtend: false,
     canEnhance: false,
@@ -65,8 +71,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: null, splash: null, lingering: null },
-        durationLabel: { normal: "—", splash: "—", lingering: "—" },
+        durationSec: durationSec(null),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -97,8 +109,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: null, splash: null, lingering: null },
-        durationLabel: { normal: "—", splash: "—", lingering: "—" },
+        durationSec: durationSec(null),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -129,8 +147,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: null, splash: null, lingering: null },
-        durationLabel: { normal: "—", splash: "—", lingering: "—" },
+        durationSec: durationSec(null),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -147,9 +171,9 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#33EBFF",
     iconPath: "/images/potions/swiftness.png",
-    summary: "移動速度を上昇させる。",
+    summary: "移動速度を 20%～40% 上昇させる。",
     description:
-      "移動速度を Lv.I で +20%、Lv.II で +40% 上昇させる。探索や戦闘の機動力を高めたいときに有効。",
+      "移動速度、ダッシュ速度、ジャンプ距離を +20% ～ +40% 上昇させる。探索や戦闘の機動力を高めたいときに有効。",
     brewable: true,
     canExtend: true,
     canEnhance: true,
@@ -163,8 +187,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "移動速度 +20%",
       },
       {
@@ -176,8 +206,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "移動速度 +20%",
       },
       {
@@ -189,8 +225,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "移動速度 +40%",
       },
     ],
@@ -222,8 +264,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "落下ダメージ -1",
       },
       {
@@ -235,8 +283,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "落下ダメージ -1",
       },
       {
@@ -248,8 +302,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "落下ダメージ -2",
       },
     ],
@@ -281,8 +341,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "攻撃力 +3",
       },
       {
@@ -294,8 +360,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "攻撃力 +3",
       },
       {
@@ -307,8 +379,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "攻撃力 +6",
       },
     ],
@@ -340,8 +418,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 0, splash: 0, lingering: 0 },
-        durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
+        durationSec: durationSec(0),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "体力 +4 (♥×2)",
       },
       {
@@ -353,8 +437,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 0, splash: 0, lingering: 0 },
-        durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
+        durationSec: durationSec(0),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "体力 +8 (♥×4)",
       },
     ],
@@ -386,8 +476,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 45, splash: 45, lingering: 11 },
-        durationLabel: { normal: "00:45", splash: "00:45", lingering: "00:11" },
+        durationSec: durationSec(45),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -398,8 +494,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "enhanced",
@@ -410,8 +512,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 22, splash: 22, lingering: 5 },
-        durationLabel: { normal: "00:22", splash: "00:22", lingering: "00:05" },
+        durationSec: durationSec(22),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -442,8 +550,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -454,8 +568,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -485,8 +605,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -497,8 +623,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -528,8 +660,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -540,8 +678,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -571,8 +715,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -583,8 +733,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 480, splash: 480, lingering: 120 },
-        durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
+        durationSec: durationSec(480),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -615,8 +771,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -627,8 +789,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 240, splash: 240, lingering: 60 },
-        durationLabel: { normal: "04:00", splash: "04:00", lingering: "01:00" },
+        durationSec: durationSec(240),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -661,8 +829,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 20, splash: 20, lingering: 5 },
-        durationLabel: { normal: "00:20", splash: "00:20", lingering: "00:05" },
+        durationSec: durationSec(20),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "被ダメージ -60% / 移動 -60%",
       },
       {
@@ -674,8 +848,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 40, splash: 40, lingering: 10 },
-        durationLabel: { normal: "00:40", splash: "00:40", lingering: "00:10" },
+        durationSec: durationSec(40),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "被ダメージ -60% / 移動 -60%",
       },
       {
@@ -687,8 +867,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 20, splash: 20, lingering: 5 },
-        durationLabel: { normal: "00:20", splash: "00:20", lingering: "00:05" },
+        durationSec: durationSec(20),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "被ダメージ -80% / 移動 -90%",
       },
     ],
@@ -722,8 +908,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 45, splash: 45, lingering: 11 },
-        durationLabel: { normal: "00:45", splash: "00:45", lingering: "00:11" },
+        durationSec: durationSec(45),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "extended",
@@ -734,8 +926,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
       {
         tier: "enhanced",
@@ -746,8 +944,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 21, splash: 21, lingering: 5 },
-        durationLabel: { normal: "00:21", splash: "00:21", lingering: "00:05" },
+        durationSec: durationSec(21),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -778,8 +982,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 0, splash: 0, lingering: 0 },
-        durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
+        durationSec: durationSec(0),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "ダメージ 6 (♥×3)",
       },
       {
@@ -791,8 +1001,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 0, splash: 0, lingering: 0 },
-        durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
+        durationSec: durationSec(0),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "ダメージ 12 (♥×6)",
       },
     ],
@@ -823,8 +1039,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "移動速度 -15%",
       },
       {
@@ -836,8 +1058,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 240, splash: 240, lingering: 60 },
-        durationLabel: { normal: "04:00", splash: "04:00", lingering: "01:00" },
+        durationSec: durationSec(240),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "移動速度 -15%",
       },
       {
@@ -849,8 +1077,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 20, splash: 20, lingering: 5 },
-        durationLabel: { normal: "00:20", splash: "00:20", lingering: "00:05" },
+        durationSec: durationSec(20),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "移動速度 -60%",
       },
     ],
@@ -882,8 +1116,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 90, splash: 90, lingering: 22 },
-        durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
+        durationSec: durationSec(90),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "攻撃力 -4",
       },
       {
@@ -895,8 +1135,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 240, splash: 240, lingering: 60 },
-        durationLabel: { normal: "04:00", splash: "04:00", lingering: "01:00" },
+        durationSec: durationSec(240),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "攻撃力 -4",
       },
     ],
@@ -931,8 +1177,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -964,8 +1216,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -997,8 +1255,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -1030,8 +1294,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -1063,8 +1333,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 180, splash: 180, lingering: 45 },
-        durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
+        durationSec: durationSec(180),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
       },
     ],
   },
@@ -1098,8 +1374,14 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: { normal: 300, splash: 300, lingering: 75 },
-        durationLabel: { normal: "05:00", splash: "05:00", lingering: "01:15" },
+        durationSec: durationSec(300),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
         note: "幸運 +1",
       },
     ],

@@ -90,7 +90,7 @@ function getEffectLevelSummaries(
       const timeText =
         sorted.length === 1
           ? formatSecShort(sorted[0])
-          : `${formatSecShort(sorted[0])}～${formatSecShort(sorted[sorted.length - 1])}`;
+          : `${formatSecShort(sorted[0])} ~ ${formatSecShort(sorted[sorted.length - 1])}`;
       return { level, roman: toRoman(level), timeText };
     });
 }
@@ -203,7 +203,7 @@ export function PotionDetailPage() {
               const minLv = levelSummaries[0]?.roman;
               const maxLv = levelSummaries[levelSummaries.length - 1]?.roman;
               const rangeLabel =
-                minLv && maxLv ? (minLv === maxLv ? minLv : `${minLv}～${maxLv}`) : null;
+                minLv && maxLv ? (minLv === maxLv ? minLv : `${minLv} ~ ${maxLv}`) : null;
 
               return (
                 <div className="flex flex-col gap-2 border-t border-outline-variant/60 pt-4">
