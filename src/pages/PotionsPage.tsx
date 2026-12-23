@@ -1,8 +1,12 @@
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { ArrowDownAZ, ArrowUpAZ, LayoutGrid, List, Search, SlidersHorizontal } from "lucide-react";
 import { PotionCard } from "../components/PotionCard";
 import { getAllPotions } from "../data/queries";
 import { CATEGORY_LABELS, type PotionCategory, type PotionForm } from "../data/types";
+
+type ViewMode = "grid" | "list";
+type SortKey = "default" | "kana" | "alpha";
+type SortOrder = "asc" | "desc";
 
 const FORM_OPTIONS: { value: PotionForm; label: string }[] = [
   { value: "normal", label: "通常" },
@@ -13,10 +17,15 @@ const FORM_OPTIONS: { value: PotionForm; label: string }[] = [
 const CATEGORY_OPTIONS: { value: "all" | PotionCategory; label: string }[] = [
   { value: "all", label: "すべて" },
   { value: "base", label: CATEGORY_LABELS.base },
-  { value: "positive", label: CATEGORY_LABELS.positive },
-  { value: "negative", label: CATEGORY_LABELS.negative },
-  { value: "mixed", label: CATEGORY_LABELS.mixed },
-  { value: "utility", label: CATEGORY_LABELS.utility },
+  { value: "buff", label: CATEGORY_LABELS.buff },
+  { value: "debuff", label: CATEGORY_LABELS.debuff },
+  { value: "other", label: CATEGORY_LABELS.other },
+];
+
+const SORT_OPTIONS: { value: SortKey; label: string }[] = [
+  { value: "default", label: "デフォルト" },
+  { value: "kana", label: "50音順" },
+  { value: "alpha", label: "アルファベット順" },
 ];
 
 export function PotionsPage() {
@@ -26,10 +35,13 @@ export function PotionsPage() {
   const [form, setForm] = useState<PotionForm>("normal");
   const [onlyExtendable, setOnlyExtendable] = useState(false);
   const [onlyEnhanceable, setOnlyEnhanceable] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [sortKey, setSortKey] = useState<SortKey>("default");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return allPotions.filter((potion) => {
+    const list = allPotions.filter((potion) => {
       if (category !== "all" && potion.category !== category) return false;
       if (onlyExtendable && !potion.canExtend) return false;
       if (onlyEnhanceable && !potion.canEnhance) return false;
@@ -37,6 +49,7 @@ export function PotionsPage() {
         const hay = [
           potion.nameJa,
           potion.nameEn,
+          potion.reading,
           potion.minecraftId,
           potion.summary,
           potion.description,
@@ -47,7 +60,20 @@ export function PotionsPage() {
       }
       return true;
     });
-  }, [allPotions, category, onlyExtendable, onlyEnhanceable, query]);
+
+    if (sortKey === "default") {
+      return list;
+    }
+
+    const sorted = [...list].sort((a, b) => {
+      if (sortKey === "kana") {
+        return a.reading.localeCompare(b.reading, "ja");
+      }
+      return a.nameEn.localeCompare(b.nameEn, "en", { sensitivity: "base" });
+    });
+
+    return sortOrder === "desc" ? sorted.reverse() : sorted;
+  }, [allPotions, category, onlyExtendable, onlyEnhanceable, query, sortKey, sortOrder]);
 
   return (
     <div className="animate-ledger-enter flex flex-col gap-6">
@@ -56,7 +82,7 @@ export function PotionsPage() {
           ポーション一覧
         </h1>
         <p className="text-[14px] text-text-secondary">
-          Minecraft Java Edition 1.21 準拠のポーション効果・持続時間・強化可否を一覧で確認できる。
+          Minecraft Java Edition 26.4 準拠のポーション効果・持続時間・強化可否を一覧で確認できる。
         </p>
       </div>
 
@@ -143,22 +169,108 @@ export function PotionsPage() {
         </div>
       </section>
 
-      <div className="flex items-center justify-between text-[13px] text-text-secondary">
-        <span>
-          該当件数: <strong className="font-mono-num text-text-primary">{filtered.length}</strong> /{" "}
-          <span className="font-mono-num">{allPotions.length}</span>
-        </span>
-        <span className="font-mono-num text-[12px]">
-          表示形式: {FORM_OPTIONS.find((f) => f.value === form)?.label}
-        </span>
+      {/* 件数・並び替え・表示切替バー */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-text-secondary">
+        <div className="flex items-center gap-3">
+          <span>
+            該当件数: <strong className="font-mono-num text-text-primary">{filtered.length}</strong>{" "}
+            / <span className="font-mono-num">{allPotions.length}</span>
+          </span>
+          <span className="font-mono-num text-[12px]">
+            表示形式: {FORM_OPTIONS.find((f) => f.value === form)?.label}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* 並び替え */}
+          <div className="flex items-center gap-1.5">
+            <select
+              value={sortKey}
+              onChange={(e) => setSortKey(e.target.value as SortKey)}
+              aria-label="並び替え"
+              className="rounded-[6px] border border-outline-variant bg-surface-low px-2.5 py-1.5 text-[12px] font-bold text-text-primary focus:border-accent-primary focus:outline-none"
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  並び替え: {opt.label}
+                </option>
+              ))}
+            </select>
+
+            {sortKey !== "default" && (
+              <button
+                type="button"
+                onClick={() => setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"))}
+                className="inline-flex items-center gap-1 rounded-[6px] border border-outline-variant bg-surface-low px-2.5 py-1.5 text-[12px] font-bold text-text-primary transition-colors duration-120 hover:border-accent-primary"
+                title={sortOrder === "asc" ? "降順に切り替え" : "昇順に切り替え"}
+              >
+                {sortOrder === "asc" ? (
+                  <>
+                    <ArrowDownAZ className="h-3.5 w-3.5 text-accent-primary" />
+                    <span>昇順</span>
+                  </>
+                ) : (
+                  <>
+                    <ArrowUpAZ className="h-3.5 w-3.5 text-accent-secondary" />
+                    <span>降順</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
+          {/* グリッド / 列表示切替 */}
+          <div
+            className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5"
+            role="group"
+            aria-label="レイアウト切替"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              aria-label="グリッド表示"
+              aria-pressed={viewMode === "grid"}
+              className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[12px] font-bold transition-colors duration-120 ${
+                viewMode === "grid"
+                  ? "bg-accent-primary text-accent-primary-fg"
+                  : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">グリッド</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("list")}
+              aria-label="列表示"
+              aria-pressed={viewMode === "list"}
+              className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[12px] font-bold transition-colors duration-120 ${
+                viewMode === "list"
+                  ? "bg-accent-primary text-accent-primary-fg"
+                  : "text-text-secondary hover:text-text-primary"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">列</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((potion) => (
-            <PotionCard key={potion.id} potion={potion} form={form} />
-          ))}
-        </div>
+        viewMode === "grid" ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((potion) => (
+              <PotionCard key={potion.id} potion={potion} form={form} layout="grid" />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {filtered.map((potion) => (
+              <PotionCard key={potion.id} potion={potion} form={form} layout="list" />
+            ))}
+          </div>
+        )
       ) : (
         <div className="rounded-[8px] border border-outline-variant bg-surface-lowest p-10 text-center text-[14px] text-text-secondary">
           条件に一致するポーションが見つかりませんでした。

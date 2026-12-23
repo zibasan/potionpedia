@@ -6,19 +6,72 @@ import { ItemIcon } from "./ItemIcon";
 interface PotionCardProps {
   potion: Potion;
   form: PotionForm;
+  layout?: "grid" | "list";
 }
 
 const CATEGORY_TONES = {
   base: "neutral",
-  positive: "teal",
-  negative: "copper",
-  mixed: "warning",
-  utility: "neutral",
+  buff: "teal",
+  debuff: "copper",
+  other: "warning",
 } as const;
 
-export function PotionCard({ potion, form }: PotionCardProps) {
+export function PotionCard({ potion, form, layout = "grid" }: PotionCardProps) {
   const baseVariant = potion.variants[0];
   const durationLabel = baseVariant?.durationLabel[form] ?? "—";
+
+  if (layout === "list") {
+    return (
+      <Link
+        to={`/potions/${potion.id}`}
+        className="group flex flex-col gap-3 rounded-[8px] border border-outline-variant bg-surface-lowest px-4 py-3 transition-colors duration-120 hover:border-accent-primary/70 hover:bg-surface-low sm:flex-row sm:items-center sm:justify-between"
+      >
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <ItemIcon
+            src={potion.iconPath}
+            alt={potion.nameJa}
+            kind="potion"
+            color={potion.color}
+            size="sm"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="truncate text-[15px] font-bold leading-[20px] text-text-primary group-hover:text-accent-primary">
+                {potion.nameJa}
+              </h2>
+              <span className="truncate font-mono-num text-[12px] text-text-secondary">
+                {potion.nameEn}
+              </span>
+            </div>
+            <p className="mt-0.5 truncate text-[13px] text-text-secondary">{potion.summary}</p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge tone={CATEGORY_TONES[potion.category]}>{CATEGORY_LABELS[potion.category]}</Badge>
+            {!potion.brewable && <Badge tone="error">醸造不可</Badge>}
+            {potion.introducedIn && (
+              <Badge tone="neutral" mono>
+                {potion.introducedIn}
+              </Badge>
+            )}
+            {potion.canExtend && <Badge tone="teal">延長可</Badge>}
+            {potion.canEnhance && <Badge tone="copper">強化可</Badge>}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold text-text-primary">
+              {baseVariant?.levelLabel ?? "—"}
+            </span>
+            <span className="min-w-[54px] rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 text-center font-mono-num text-[12px] font-semibold text-accent-primary">
+              {durationLabel}
+            </span>
+          </div>
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link

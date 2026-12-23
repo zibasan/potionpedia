@@ -1,7 +1,7 @@
 import type { BrewingRecipe } from "../../types";
 
 const EDITION = "java" as const;
-const VERSION = "1.21";
+const VERSION = "26.4";
 
 export const recipes: BrewingRecipe[] = [
   // ===== ベース作成 =====

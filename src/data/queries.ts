@@ -1,6 +1,6 @@
-import { ingredients } from "./editions/java-1.21/ingredients";
-import { potions } from "./editions/java-1.21/potions";
-import { recipes } from "./editions/java-1.21/recipes";
+import { ingredients } from "./editions/java-26.4/ingredients";
+import { potions } from "./editions/java-26.4/potions";
+import { recipes } from "./editions/java-26.4/recipes";
 import type { BrewingRecipe, Ingredient, Potion } from "./types";
 
 const potionMap = new Map<string, Potion>(potions.map((p) => [p.id, p]));

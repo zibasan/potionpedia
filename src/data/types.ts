@@ -1,6 +1,6 @@
 export type Edition = "java" | "bedrock";
 
-export type PotionCategory = "base" | "positive" | "negative" | "mixed" | "utility";
+export type PotionCategory = "base" | "buff" | "debuff" | "other";
 
 export type PotionForm = "normal" | "splash" | "lingering";
 
@@ -37,6 +37,7 @@ export interface Potion {
   version: string;
   nameJa: string;
   nameEn: string;
+  reading: string;
   category: PotionCategory;
   color: string;
   iconPath: string;
@@ -57,6 +58,7 @@ export interface Ingredient {
   version: string;
   nameJa: string;
   nameEn: string;
+  reading: string;
   iconPath: string;
   role: "base" | "effect" | "modifier" | "container";
   roleLabel: string;
@@ -77,16 +79,15 @@ export interface BrewingRecipe {
 
 export const EDITION_META: EditionMeta = {
   edition: "java",
-  version: "1.21",
-  label: "Java Edition 1.21",
+  version: "26.4",
+  label: "Java Edition 26.4",
 };
 
 export const CATEGORY_LABELS: Record<PotionCategory, string> = {
   base: "基本",
-  positive: "強化・補助",
-  negative: "弱体・妨害",
-  mixed: "複合",
-  utility: "特殊・実用",
+  buff: "バフ",
+  debuff: "デバフ",
+  other: "その他",
 };
 
 export const BREWING_KIND_LABELS: Record<BrewingKind, string> = {
