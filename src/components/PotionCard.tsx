@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
-import { CATEGORY_LABELS, type Potion, type PotionForm } from "../data/types";
+import { CATEGORY_LABELS, type Potion, type PotionForm, type PotionTier } from "../data/types";
 import { Badge } from "./Badge";
 import { ItemIcon } from "./ItemIcon";
 
 interface PotionCardProps {
   potion: Potion;
   form: PotionForm;
+  tier?: PotionTier;
   layout?: "grid" | "list";
 }
 
@@ -16,9 +17,11 @@ const CATEGORY_TONES = {
   other: "warning",
 } as const;
 
-export function PotionCard({ potion, form, layout = "grid" }: PotionCardProps) {
-  const baseVariant = potion.variants[0];
-  const durationLabel = baseVariant?.durationLabel[form] ?? "—";
+export function PotionCard({ potion, form, tier = "base", layout = "grid" }: PotionCardProps) {
+  const matchedVariant = potion.variants.find((v) => v.tier === tier);
+  const levelLabel = matchedVariant?.levelLabel ?? "—";
+  const durationLabel = matchedVariant?.durationLabel[form] ?? "—";
+  const hasTier = Boolean(matchedVariant);
 
   if (layout === "list") {
     return (
@@ -61,10 +64,18 @@ export function PotionCard({ potion, form, layout = "grid" }: PotionCardProps) {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <span className="rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold text-text-primary">
-              {baseVariant?.levelLabel ?? "—"}
+            <span
+              className={`rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
+                hasTier ? "text-text-primary" : "text-outline"
+              }`}
+            >
+              {levelLabel}
             </span>
-            <span className="min-w-[54px] rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 text-center font-mono-num text-[12px] font-semibold text-accent-primary">
+            <span
+              className={`min-w-[54px] rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 text-center font-mono-num text-[12px] font-semibold ${
+                hasTier ? "text-accent-primary" : "text-outline"
+              }`}
+            >
               {durationLabel}
             </span>
           </div>
@@ -112,10 +123,18 @@ export function PotionCard({ potion, form, layout = "grid" }: PotionCardProps) {
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold text-text-primary">
-            {baseVariant?.levelLabel ?? "—"}
+          <span
+            className={`rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
+              hasTier ? "text-text-primary" : "text-outline"
+            }`}
+          >
+            {levelLabel}
           </span>
-          <span className="rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold text-accent-primary">
+          <span
+            className={`rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
+              hasTier ? "text-accent-primary" : "text-outline"
+            }`}
+          >
             {durationLabel}
           </span>
         </div>

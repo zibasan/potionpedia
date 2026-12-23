@@ -6,6 +6,8 @@ export type PotionForm = "normal" | "splash" | "lingering";
 
 export type PotionTier = "base" | "extended" | "enhanced";
 
+export const ROMAN_NUMERAL = ["", "I", "II", "III", "IV", "V"];
+
 export type BrewingKind =
   | "base"
   | "effect"

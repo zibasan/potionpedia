@@ -84,7 +84,7 @@ export function IngredientsPage() {
         </p>
       </div>
 
-      <section className="flex flex-col gap-3 rounded-[8px] border border-outline-variant bg-surface-lowest p-4">
+      <section className="sticky top-[76px] z-10 flex flex-col gap-3 rounded-[8px] border border-outline-variant/80 bg-surface-lowest/65 p-4 backdrop-blur-md">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-outline" />
           <input

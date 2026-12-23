@@ -1,3 +1,4 @@
+import { ROMAN_NUMERAL } from "../../types";
 import type { Potion } from "../../types";
 
 const EDITION = "java" as const;
@@ -26,7 +27,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 0,
-        levelLabel: "効果なし",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: null, splash: null, lingering: null },
         durationLabel: { normal: "—", splash: "—", lingering: "—" },
       },
@@ -53,7 +59,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 0,
-        levelLabel: "効果なし",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: null, splash: null, lingering: null },
         durationLabel: { normal: "—", splash: "—", lingering: "—" },
       },
@@ -80,7 +91,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 0,
-        levelLabel: "効果なし",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: null, splash: null, lingering: null },
         durationLabel: { normal: "—", splash: "—", lingering: "—" },
       },
@@ -107,7 +123,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 0,
-        levelLabel: "効果なし",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: null, splash: null, lingering: null },
         durationLabel: { normal: "—", splash: "—", lingering: "—" },
       },
@@ -136,7 +157,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
         note: "移動速度 +20%",
@@ -144,7 +170,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
         note: "移動速度 +20%",
@@ -152,7 +183,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
         note: "移動速度 +40%",
@@ -180,7 +216,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
         note: "落下ダメージ -1",
@@ -188,7 +229,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
         note: "落下ダメージ -1",
@@ -196,7 +242,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
         note: "落下ダメージ -2",
@@ -224,7 +275,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
         note: "攻撃力 +3",
@@ -232,7 +288,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
         note: "攻撃力 +3",
@@ -240,7 +301,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
         note: "攻撃力 +6",
@@ -268,7 +334,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 0, splash: 0, lingering: 0 },
         durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
         note: "体力 +4 (♥×2)",
@@ -276,7 +347,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 0, splash: 0, lingering: 0 },
         durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
         note: "体力 +8 (♥×4)",
@@ -304,21 +380,36 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 45, splash: 45, lingering: 11 },
         durationLabel: { normal: "00:45", splash: "00:45", lingering: "00:11" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
       },
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 22, splash: 22, lingering: 5 },
         durationLabel: { normal: "00:22", splash: "00:22", lingering: "00:05" },
       },
@@ -345,14 +436,24 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
       },
@@ -378,14 +479,24 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
       },
@@ -411,14 +522,24 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
       },
@@ -444,14 +565,24 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 480, splash: 480, lingering: 120 },
         durationLabel: { normal: "08:00", splash: "08:00", lingering: "02:00" },
       },
@@ -478,14 +609,24 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 240, splash: 240, lingering: 60 },
         durationLabel: { normal: "04:00", splash: "04:00", lingering: "01:00" },
       },
@@ -514,7 +655,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "耐性III / 鈍化IV",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 20, splash: 20, lingering: 5 },
         durationLabel: { normal: "00:20", splash: "00:20", lingering: "00:05" },
         note: "被ダメージ -60% / 移動 -60%",
@@ -522,7 +668,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
-        levelLabel: "耐性III / 鈍化IV",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 40, splash: 40, lingering: 10 },
         durationLabel: { normal: "00:40", splash: "00:40", lingering: "00:10" },
         note: "被ダメージ -60% / 移動 -60%",
@@ -530,7 +681,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "耐性IV / 鈍化VI",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 20, splash: 20, lingering: 5 },
         durationLabel: { normal: "00:20", splash: "00:20", lingering: "00:05" },
         note: "被ダメージ -80% / 移動 -90%",
@@ -560,21 +716,36 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 45, splash: 45, lingering: 11 },
         durationLabel: { normal: "00:45", splash: "00:45", lingering: "00:11" },
       },
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
       },
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 21, splash: 21, lingering: 5 },
         durationLabel: { normal: "00:21", splash: "00:21", lingering: "00:05" },
       },
@@ -601,7 +772,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 0, splash: 0, lingering: 0 },
         durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
         note: "ダメージ 6 (♥×3)",
@@ -609,7 +785,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
-        levelLabel: "Lv.II",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 0, splash: 0, lingering: 0 },
         durationLabel: { normal: "即時", splash: "即時", lingering: "即時" },
         note: "ダメージ 12 (♥×6)",
@@ -636,7 +817,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
         note: "移動速度 -15%",
@@ -644,7 +830,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 240, splash: 240, lingering: 60 },
         durationLabel: { normal: "04:00", splash: "04:00", lingering: "01:00" },
         note: "移動速度 -15%",
@@ -652,7 +843,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 4,
-        levelLabel: "Lv.IV",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 20, splash: 20, lingering: 5 },
         durationLabel: { normal: "00:20", splash: "00:20", lingering: "00:05" },
         note: "移動速度 -60%",
@@ -672,7 +868,7 @@ export const potions: Potion[] = [
     iconPath: "/images/potions/weakness.png",
     summary: "近接攻撃力を低下させる。村人ゾンビの治療に必須。",
     description:
-      "近接攻撃力を -4 低下させる。水入り瓶から発酵したクモの目で直接醸造できる。村人ゾンビの治療時はスプラッシュ版を使う。",
+      "近接攻撃力を -4 低下させる。水入り瓶から発酵したクモの目で直接醸造できる。村人ゾンビの治療時はスプラッシュポーションを使う。",
     brewable: true,
     canExtend: true,
     canEnhance: false,
@@ -680,7 +876,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 90, splash: 90, lingering: 22 },
         durationLabel: { normal: "01:30", splash: "01:30", lingering: "00:22" },
         note: "攻撃力 -4",
@@ -688,7 +889,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 240, splash: 240, lingering: 60 },
         durationLabel: { normal: "04:00", splash: "04:00", lingering: "01:00" },
         note: "攻撃力 -4",
@@ -719,7 +925,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
@@ -736,7 +947,7 @@ export const potions: Potion[] = [
     category: "debuff",
     color: "#99FFA3",
     iconPath: "/images/potions/oozing.png",
-    summary: "死亡時に中サイズのスライムを2体召喚する。",
+    summary: "死亡すると、中サイズのスライムを2体召喚する。",
     description:
       "1.21 で追加。スライム以外のエンティティがこの効果中に死亡すると、その場に中サイズのスライムが2体出現する。",
     brewable: true,
@@ -747,7 +958,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
@@ -764,7 +980,7 @@ export const potions: Potion[] = [
     category: "debuff",
     color: "#8C9B8C",
     iconPath: "/images/potions/infested.png",
-    summary: "ダメージを受けると確率でシルバーフィッシュが出現。",
+    summary: "ダメージを受けると確率でシルバーフィッシュが出現する。",
     description:
       "1.21 で追加。この効果を持つエンティティがダメージを受けると、10%の確率でシルバーフィッシュが1〜2体出現する。",
     brewable: true,
@@ -775,7 +991,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
@@ -792,7 +1013,7 @@ export const potions: Potion[] = [
     category: "debuff",
     color: "#78695A",
     iconPath: "/images/potions/weaving.png",
-    summary: "死亡時にクモの巣を設置し、クモの巣内の移動が速くなる。",
+    summary: "死亡するとその場にクモの巣が設置される。",
     description:
       "1.21 で追加。この効果を持つエンティティが死亡すると、その場にクモの巣が設置される。",
     brewable: true,
@@ -803,7 +1024,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
@@ -831,7 +1057,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 180, splash: 180, lingering: 45 },
         durationLabel: { normal: "03:00", splash: "03:00", lingering: "00:45" },
       },
@@ -861,7 +1092,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
-        levelLabel: "Lv.I",
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
         durationSec: { normal: 300, splash: 300, lingering: 75 },
         durationLabel: { normal: "05:00", splash: "05:00", lingering: "01:15" },
         note: "幸運 +1",

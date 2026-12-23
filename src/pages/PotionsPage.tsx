@@ -10,7 +10,12 @@ import {
 } from "lucide-react";
 import { PotionCard } from "../components/PotionCard";
 import { getAllPotions } from "../data/queries";
-import { CATEGORY_LABELS, type PotionCategory, type PotionForm } from "../data/types";
+import {
+  CATEGORY_LABELS,
+  type PotionCategory,
+  type PotionForm,
+  type PotionTier,
+} from "../data/types";
 
 type ViewMode = "grid" | "list";
 type SortKey = "default" | "kana" | "alpha";
@@ -20,6 +25,12 @@ const FORM_OPTIONS: { value: PotionForm; label: string }[] = [
   { value: "normal", label: "通常" },
   { value: "splash", label: "スプラッシュ" },
   { value: "lingering", label: "残留" },
+];
+
+const TIER_OPTIONS: { value: PotionTier; label: string }[] = [
+  { value: "base", label: "基本" },
+  { value: "extended", label: "延長" },
+  { value: "enhanced", label: "強化" },
 ];
 
 const CATEGORY_OPTIONS: { value: "all" | PotionCategory; label: string }[] = [
@@ -41,6 +52,7 @@ export function PotionsPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | PotionCategory>("all");
   const [form, setForm] = useState<PotionForm>("normal");
+  const [tier, setTier] = useState<PotionTier>("base");
   const [onlyExtendable, setOnlyExtendable] = useState(false);
   const [onlyEnhanceable, setOnlyEnhanceable] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -95,7 +107,7 @@ export function PotionsPage() {
       </div>
 
       {/* 検索・フィルターバー */}
-      <section className="flex flex-col gap-4 rounded-[8px] border border-outline-variant bg-surface-lowest p-4">
+      <section className="sticky top-[76px] z-10 flex flex-col gap-4 rounded-[8px] border border-outline-variant/80 bg-surface-lowest/65 p-4 backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-[240px] flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-outline" />
@@ -132,6 +144,28 @@ export function PotionsPage() {
                 className={`rounded-[4px] px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
                   form === opt.value
                     ? "bg-accent-primary text-accent-primary-fg"
+                    : "text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          {/* ティア切替（基本・延長・強化） */}
+          <div
+            className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5"
+            role="group"
+            aria-label="効果の段階"
+          >
+            {TIER_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setTier(opt.value)}
+                className={`rounded-[4px] px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
+                  tier === opt.value
+                    ? "bg-accent-secondary text-accent-secondary-fg"
                     : "text-text-secondary hover:text-text-primary"
                 }`}
               >
@@ -195,7 +229,8 @@ export function PotionsPage() {
             / <span className="font-mono-num">{allPotions.length}</span>
           </span>
           <span className="font-mono-num text-[12px]">
-            表示形式: {FORM_OPTIONS.find((f) => f.value === form)?.label}
+            表示形式: {FORM_OPTIONS.find((f) => f.value === form)?.label} /{" "}
+            {TIER_OPTIONS.find((t) => t.value === tier)?.label}
           </span>
         </div>
 
@@ -279,13 +314,13 @@ export function PotionsPage() {
         viewMode === "grid" ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((potion) => (
-              <PotionCard key={potion.id} potion={potion} form={form} layout="grid" />
+              <PotionCard key={potion.id} potion={potion} form={form} tier={tier} layout="grid" />
             ))}
           </div>
         ) : (
           <div className="flex flex-col gap-2">
             {filtered.map((potion) => (
-              <PotionCard key={potion.id} potion={potion} form={form} layout="list" />
+              <PotionCard key={potion.id} potion={potion} form={form} tier={tier} layout="list" />
             ))}
           </div>
         )
