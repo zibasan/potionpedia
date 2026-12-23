@@ -107,11 +107,11 @@ export function PotionDetailPage() {
 
   if (!potion) {
     return (
-      <div className="rounded-[8px] border border-outline-variant bg-surface-lowest p-8 text-center">
+      <div className="rounded-lg border border-outline-variant bg-surface-lowest p-8 text-center">
         <p className="text-[16px] font-bold text-text-primary">ポーションが見つかりません</p>
         <Link
           to="/potions"
-          className="mt-4 inline-flex items-center gap-1.5 rounded-[6px] border border-outline-variant bg-surface-low px-3 py-1.5 text-[14px] font-bold text-accent-primary hover:border-accent-primary"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-outline-variant bg-surface-low px-3 py-1.5 text-[14px] font-bold text-accent-primary hover:border-accent-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           一覧へ戻る
@@ -151,7 +151,7 @@ export function PotionDetailPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_1fr] lg:items-start">
         {/* 左ペイン：粘着スクロールする概要カード */}
-        <aside className="flex flex-col gap-4 rounded-[8px] border border-outline-variant bg-surface-lowest p-6 lg:sticky lg:top-[76px]">
+        <aside className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-lowest p-6 lg:sticky lg:top-19">
           <div className="flex items-start gap-4">
             <ItemIcon
               src={potion.iconPath}
@@ -162,7 +162,7 @@ export function PotionDetailPage() {
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-heading text-[24px] font-bold leading-[30px] text-text-primary">
+                <h1 className="font-heading text-[24px] font-bold leading-7.5 text-text-primary">
                   {potion.nameJa}
                 </h1>
               </div>
@@ -188,10 +188,10 @@ export function PotionDetailPage() {
             </Badge>
           </div>
 
-          <p className="text-[14px] leading-[22px] text-text-primary">{potion.description}</p>
+          <p className="text-[14px] leading-5.5 text-text-primary">{potion.description}</p>
 
           {potion.unbrewableReason && (
-            <div className="rounded-[6px] border border-status-error/40 bg-status-error/10 px-3 py-2 text-[13px] text-status-error">
+            <div className="rounded-md border border-status-error/40 bg-status-error/10 px-3 py-2 text-[13px] text-status-error">
               {potion.unbrewableReason}
             </div>
           )}
@@ -221,7 +221,7 @@ export function PotionDetailPage() {
                       return (
                         <div
                           key={effectId}
-                          className="flex flex-col gap-1.5 rounded-[6px] border border-outline-variant bg-surface-low px-3 py-2.5"
+                          className="flex flex-col gap-1.5 rounded-md border border-outline-variant bg-surface-low px-3 py-2.5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className={`text-[14px] font-bold ${nameColor}`}>
@@ -263,7 +263,7 @@ export function PotionDetailPage() {
                       type="button"
                       onClick={() => handleCopyEffectId(effectId)}
                       title="クリックしてIDをコピー"
-                      className="group flex items-center justify-between gap-2 rounded-[6px] border border-outline-variant bg-surface-low px-3 py-1.5 text-left transition-colors duration-120 hover:border-accent-primary"
+                      className="group flex items-center justify-between gap-2 rounded-md border border-outline-variant bg-surface-low px-3 py-1.5 text-left transition-colors duration-120 hover:border-accent-primary"
                     >
                       <code className="truncate font-mono-num text-[12px] text-text-primary group-hover:text-accent-primary">
                         {effectId}
@@ -286,7 +286,7 @@ export function PotionDetailPage() {
           <button
             type="button"
             onClick={() => setIsCommandModalOpen(true)}
-            className="flex w-full items-center justify-center gap-2 rounded-[6px] border border-accent-primary/50 bg-accent-primary/10 px-4 py-2.5 text-[13px] font-bold text-accent-primary transition-colors duration-120 hover:bg-accent-primary hover:text-accent-primary-fg"
+            className="flex w-full items-center justify-center gap-2 rounded-md border border-accent-primary/50 bg-accent-primary/10 px-4 py-2.5 text-[13px] font-bold text-accent-primary transition-colors duration-120 hover:bg-accent-primary hover:text-accent-primary-fg"
           >
             <Terminal className="h-4 w-4" />
             <span>取得・付与コマンドを見る</span>
@@ -296,12 +296,12 @@ export function PotionDetailPage() {
         {/* 右ペイン：詳細データ */}
         <div className="flex min-w-0 flex-col gap-6">
           {/* バリエーション比較テーブル */}
-          <section className="flex flex-col gap-3 rounded-[8px] border border-outline-variant bg-surface-lowest p-6">
+          <section className="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-lowest p-6">
             <h2 className="font-heading text-[20px] font-bold text-text-primary">
               バリエーション比較（通常・スプラッシュ・残留）
             </h2>
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[540px] border-collapse text-left text-[14px]">
+              <table className="w-full min-w-135 border-collapse text-left text-[14px]">
                 <thead>
                   <tr className="border-b border-outline-variant text-[12px] font-bold text-text-secondary">
                     <th className="py-2 pr-4">種類</th>
@@ -344,7 +344,7 @@ export function PotionDetailPage() {
           </section>
 
           {/* 醸造レシピ */}
-          <section className="flex flex-col gap-4 rounded-[8px] border border-outline-variant bg-surface-lowest p-6">
+          <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-lowest p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-heading text-[20px] font-bold text-text-primary">
                 醸造レシピ（基本ルート）
@@ -367,7 +367,7 @@ export function PotionDetailPage() {
                     return (
                       <li
                         key={recipe.id}
-                        className="flex flex-wrap items-center gap-2 rounded-[6px] border border-outline-variant bg-surface-low px-3 py-2 text-[13px]"
+                        className="flex flex-wrap items-center gap-2 rounded-md border border-outline-variant bg-surface-low px-3 py-2 text-[13px]"
                       >
                         <Link
                           to={`/potions/${input.id}`}
@@ -394,16 +394,16 @@ export function PotionDetailPage() {
           </section>
 
           {/* 派生ポーション・触媒 */}
-          <section className="flex flex-col gap-4 rounded-[8px] border border-outline-variant bg-surface-lowest p-6">
+          <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-lowest p-6">
             <h2 className="font-heading text-[20px] font-bold text-text-primary">
-              派生ポーション・触媒による変化
+              バリエーションと派生ポーション
             </h2>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {modifiers.extendIngredient && (
                 <Link
                   to={`/ingredients/${modifiers.extendIngredient.id}`}
-                  className="flex items-center gap-3 rounded-[6px] border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-primary"
+                  className="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-primary"
                 >
                   <ItemIcon
                     src={modifiers.extendIngredient.iconPath}
@@ -423,7 +423,7 @@ export function PotionDetailPage() {
               {modifiers.enhanceIngredient && (
                 <Link
                   to={`/ingredients/${modifiers.enhanceIngredient.id}`}
-                  className="flex items-center gap-3 rounded-[6px] border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-secondary"
+                  className="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-secondary"
                 >
                   <ItemIcon
                     src={modifiers.enhanceIngredient.iconPath}
@@ -443,7 +443,7 @@ export function PotionDetailPage() {
               {modifiers.splashIngredient && (
                 <Link
                   to={`/ingredients/${modifiers.splashIngredient.id}`}
-                  className="flex items-center gap-3 rounded-[6px] border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-primary"
+                  className="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-primary"
                 >
                   <ItemIcon
                     src={modifiers.splashIngredient.iconPath}
@@ -463,7 +463,7 @@ export function PotionDetailPage() {
               {modifiers.lingeringIngredient && (
                 <Link
                   to={`/ingredients/${modifiers.lingeringIngredient.id}`}
-                  className="flex items-center gap-3 rounded-[6px] border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-secondary"
+                  className="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-secondary"
                 >
                   <ItemIcon
                     src={modifiers.lingeringIngredient.iconPath}
@@ -497,7 +497,7 @@ export function PotionDetailPage() {
                       <li key={recipe.id}>
                         <Link
                           to={`/potions/${output.id}`}
-                          className="flex items-center justify-between gap-2 rounded-[6px] border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-primary"
+                          className="flex items-center justify-between gap-2 rounded-md border border-outline-variant bg-surface-low p-3 transition-colors duration-120 hover:border-accent-primary"
                         >
                           <div className="flex items-center gap-2">
                             <ItemIcon

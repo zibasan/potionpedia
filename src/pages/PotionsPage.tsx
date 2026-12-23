@@ -98,7 +98,7 @@ export function PotionsPage() {
   return (
     <div className="animate-ledger-enter flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h1 className="font-heading text-[28px] font-bold leading-[34px] text-text-primary">
+        <h1 className="font-heading text-[28px] font-bold leading-8.5 text-text-primary">
           ポーション一覧
         </h1>
         <p className="text-[14px] text-text-secondary">
@@ -107,16 +107,16 @@ export function PotionsPage() {
       </div>
 
       {/* 検索・フィルターバー */}
-      <section className="sticky top-[76px] z-10 flex flex-col gap-4 rounded-[8px] border border-outline-variant/80 bg-surface-lowest/65 p-4 backdrop-blur-md">
+      <section className="sticky top-19 z-10 flex flex-col gap-4 rounded-lg border border-outline-variant/80 bg-surface-lowest/65 p-4 backdrop-blur-md">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative min-w-[240px] flex-1">
+          <div className="relative min-w-60 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-outline" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="名前・英語名・効果で検索..."
-              className="w-full rounded-[6px] border border-outline-variant bg-surface-low py-2 pl-9 pr-10 text-[14px] text-text-primary placeholder:text-outline focus:border-accent-primary focus:outline-none"
+              className="w-full rounded-md border border-outline-variant bg-surface-low py-2 pl-9 pr-10 text-[14px] text-text-primary placeholder:text-outline focus:border-accent-primary focus:outline-none"
             />
             {query && (
               <button
@@ -132,7 +132,7 @@ export function PotionsPage() {
 
           {/* 容器切替 */}
           <div
-            className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5"
+            className="inline-flex rounded-md border border-outline-variant bg-surface-low p-0.5"
             role="group"
             aria-label="容器の種類"
           >
@@ -141,7 +141,7 @@ export function PotionsPage() {
                 key={opt.value}
                 type="button"
                 onClick={() => setForm(opt.value)}
-                className={`rounded-[4px] px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
+                className={`rounded-sm px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
                   form === opt.value
                     ? "bg-accent-primary text-accent-primary-fg"
                     : "text-text-secondary hover:text-text-primary"
@@ -154,7 +154,7 @@ export function PotionsPage() {
 
           {/* ティア切替（基本・延長・強化） */}
           <div
-            className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5"
+            className="inline-flex rounded-md border border-outline-variant bg-surface-low p-0.5"
             role="group"
             aria-label="効果の段階"
           >
@@ -163,7 +163,7 @@ export function PotionsPage() {
                 key={opt.value}
                 type="button"
                 onClick={() => setTier(opt.value)}
-                className={`rounded-[4px] px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
+                className={`rounded-sm px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
                   tier === opt.value
                     ? "bg-accent-secondary text-accent-secondary-fg"
                     : "text-text-secondary hover:text-text-primary"
@@ -182,7 +182,7 @@ export function PotionsPage() {
                 key={opt.value}
                 type="button"
                 onClick={() => setCategory(opt.value)}
-                className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
+                className={`rounded-md border px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
                   category === opt.value
                     ? "border-accent-primary bg-accent-primary/15 text-accent-primary"
                     : "border-outline-variant bg-surface-low text-text-secondary hover:border-outline hover:text-text-primary"
@@ -198,7 +198,7 @@ export function PotionsPage() {
             <button
               type="button"
               onClick={() => setOnlyExtendable((v) => !v)}
-              className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
+              className={`rounded-md border px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
                 onlyExtendable
                   ? "border-accent-primary bg-accent-primary/15 text-accent-primary"
                   : "border-outline-variant bg-surface-low text-text-secondary hover:border-outline"
@@ -209,7 +209,7 @@ export function PotionsPage() {
             <button
               type="button"
               onClick={() => setOnlyEnhanceable((v) => !v)}
-              className={`rounded-[6px] border px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
+              className={`rounded-md border px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
                 onlyEnhanceable
                   ? "border-accent-secondary bg-accent-secondary/15 text-accent-secondary"
                   : "border-outline-variant bg-surface-low text-text-secondary hover:border-outline"
@@ -241,7 +241,7 @@ export function PotionsPage() {
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value as SortKey)}
               aria-label="並び替え"
-              className="rounded-[6px] border border-outline-variant bg-surface-low px-2.5 py-1.5 text-[12px] font-bold text-text-primary focus:border-accent-primary focus:outline-none"
+              className="rounded-md border border-outline-variant bg-surface-low px-2.5 py-1.5 text-[12px] font-bold text-text-primary focus:border-accent-primary focus:outline-none"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -254,7 +254,7 @@ export function PotionsPage() {
               <button
                 type="button"
                 onClick={() => setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"))}
-                className="inline-flex items-center gap-1 rounded-[6px] border border-outline-variant bg-surface-low px-2.5 py-1.5 text-[12px] font-bold text-text-primary transition-colors duration-120 hover:border-accent-primary"
+                className="inline-flex items-center gap-1 rounded-md border border-outline-variant bg-surface-low px-2.5 py-1.5 text-[12px] font-bold text-text-primary transition-colors duration-120 hover:border-accent-primary"
                 title={sortOrder === "asc" ? "降順に切り替え" : "昇順に切り替え"}
               >
                 {sortOrder === "asc" ? (
@@ -274,7 +274,7 @@ export function PotionsPage() {
 
           {/* グリッド / 列表示切替 */}
           <div
-            className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5"
+            className="inline-flex rounded-md border border-outline-variant bg-surface-low p-0.5"
             role="group"
             aria-label="レイアウト切替"
           >
@@ -283,7 +283,7 @@ export function PotionsPage() {
               onClick={() => setViewMode("grid")}
               aria-label="グリッド表示"
               aria-pressed={viewMode === "grid"}
-              className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[12px] font-bold transition-colors duration-120 ${
+              className={`inline-flex items-center gap-1 rounded-sm px-2 py-1 text-[12px] font-bold transition-colors duration-120 ${
                 viewMode === "grid"
                   ? "bg-accent-primary text-accent-primary-fg"
                   : "text-text-secondary hover:text-text-primary"
@@ -297,7 +297,7 @@ export function PotionsPage() {
               onClick={() => setViewMode("list")}
               aria-label="列表示"
               aria-pressed={viewMode === "list"}
-              className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-1 text-[12px] font-bold transition-colors duration-120 ${
+              className={`inline-flex items-center gap-1 rounded-sm px-2 py-1 text-[12px] font-bold transition-colors duration-120 ${
                 viewMode === "list"
                   ? "bg-accent-primary text-accent-primary-fg"
                   : "text-text-secondary hover:text-text-primary"
@@ -325,7 +325,7 @@ export function PotionsPage() {
           </div>
         )
       ) : (
-        <div className="rounded-[8px] border border-outline-variant bg-surface-lowest p-10 text-center text-[14px] text-text-secondary">
+        <div className="rounded-lg border border-outline-variant bg-surface-lowest p-10 text-center text-[14px] text-text-secondary">
           条件に一致するポーションが見つかりませんでした。
         </div>
       )}

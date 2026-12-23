@@ -9,11 +9,7 @@ interface BrewingFlowProps {
 
 export function BrewingFlow({ steps }: BrewingFlowProps) {
   if (steps.length === 0) {
-    return (
-      <p className="text-[14px] text-text-secondary">
-        醸造工程はありません（起点となるアイテム、または醸造不可）。
-      </p>
-    );
+    return <p className="text-[14px] text-text-secondary">醸造レシピはありません</p>;
   }
 
   return (
@@ -23,7 +19,7 @@ export function BrewingFlow({ steps }: BrewingFlowProps) {
           {index === 0 && (
             <Link
               to={`/potions/${step.input.id}`}
-              className="flex items-center gap-2 rounded-[6px] border border-outline-variant bg-surface-low px-2.5 py-1.5 transition-colors duration-120 hover:border-accent-primary/60"
+              className="flex items-center gap-2 rounded-md border border-outline-variant bg-surface-low px-2.5 py-1.5 transition-colors duration-120 hover:border-accent-primary/60"
             >
               <ItemIcon
                 src={step.input.iconPath}
@@ -40,7 +36,7 @@ export function BrewingFlow({ steps }: BrewingFlowProps) {
 
           <Link
             to={`/ingredients/${step.ingredient.id}`}
-            className="flex items-center gap-2 rounded-[6px] border border-accent-secondary/40 bg-accent-secondary/5 px-2.5 py-1.5 transition-colors duration-120 hover:border-accent-secondary"
+            className="flex items-center gap-2 rounded-md border border-accent-secondary/40 bg-accent-secondary/5 px-2.5 py-1.5 transition-colors duration-120 hover:border-accent-secondary"
           >
             <ItemIcon
               src={step.ingredient.iconPath}
@@ -57,7 +53,7 @@ export function BrewingFlow({ steps }: BrewingFlowProps) {
 
           <Link
             to={`/potions/${step.output.id}`}
-            className={`flex items-center gap-2 rounded-[6px] border px-2.5 py-1.5 transition-colors duration-120 ${
+            className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 transition-colors duration-120 ${
               index === steps.length - 1
                 ? "border-accent-primary/60 bg-accent-primary/10"
                 : "border-outline-variant bg-surface-low hover:border-accent-primary/60"

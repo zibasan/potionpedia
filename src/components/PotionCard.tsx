@@ -27,7 +27,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
     return (
       <Link
         to={`/potions/${potion.id}`}
-        className="group flex flex-col gap-3 rounded-[8px] border border-outline-variant bg-surface-lowest px-4 py-3 transition-colors duration-120 hover:border-accent-primary/70 hover:bg-surface-low sm:flex-row sm:items-center sm:justify-between"
+        className="group flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-lowest px-4 py-3 transition-colors duration-120 hover:border-accent-primary/70 hover:bg-surface-low sm:flex-row sm:items-center sm:justify-between"
       >
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <ItemIcon
@@ -39,7 +39,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="truncate text-[15px] font-bold leading-[20px] text-text-primary group-hover:text-accent-primary">
+              <h2 className="truncate text-[15px] font-bold leading-5 text-text-primary group-hover:text-accent-primary">
                 {potion.nameJa}
               </h2>
               <span className="truncate font-mono-num text-[12px] text-text-secondary">
@@ -65,14 +65,14 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
 
           <div className="flex shrink-0 items-center gap-1.5">
             <span
-              className={`rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
+              className={`rounded-md border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
                 hasTier ? "text-text-primary" : "text-outline"
               }`}
             >
               {levelLabel}
             </span>
             <span
-              className={`min-w-[54px] rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 text-center font-mono-num text-[12px] font-semibold ${
+              className={`min-w-13.5 rounded-md border border-outline-variant bg-surface-mid px-2 py-0.5 text-center font-mono-num text-[12px] font-semibold ${
                 hasTier ? "text-accent-primary" : "text-outline"
               }`}
             >
@@ -87,7 +87,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
   return (
     <Link
       to={`/potions/${potion.id}`}
-      className="group flex flex-col justify-between gap-4 rounded-[8px] border border-outline-variant bg-surface-lowest p-4 transition-colors duration-120 hover:border-accent-primary/70 hover:bg-surface-low"
+      className="group flex flex-col justify-between gap-4 rounded-lg border border-outline-variant bg-surface-lowest p-4 transition-colors duration-120 hover:border-accent-primary/70 hover:bg-surface-low"
     >
       <div className="flex items-start gap-3">
         <ItemIcon
@@ -99,7 +99,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
         />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
-            <h2 className="truncate text-[16px] font-bold leading-[22px] text-text-primary group-hover:text-accent-primary">
+            <h2 className="truncate text-[16px] font-bold leading-5.5 text-text-primary group-hover:text-accent-primary">
               {potion.nameJa}
             </h2>
           </div>
@@ -107,7 +107,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
         </div>
       </div>
 
-      <p className="text-[14px] leading-[20px] text-text-secondary">{potion.summary}</p>
+      <p className="text-[14px] leading-5 text-text-secondary">{potion.summary}</p>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/60 pt-3">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -124,14 +124,14 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
 
         <div className="flex items-center gap-1.5">
           <span
-            className={`rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
+            className={`rounded-md border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
               hasTier ? "text-text-primary" : "text-outline"
             }`}
           >
             {levelLabel}
           </span>
           <span
-            className={`rounded-[6px] border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
+            className={`rounded-md border border-outline-variant bg-surface-mid px-2 py-0.5 font-mono-num text-[12px] font-semibold ${
               hasTier ? "text-accent-primary" : "text-outline"
             }`}
           >

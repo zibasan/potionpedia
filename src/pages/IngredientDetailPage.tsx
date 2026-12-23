@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Badge } from "../components/Badge";
@@ -13,6 +14,10 @@ import { BREWING_KIND_LABELS } from "../data/types";
 export function IngredientDetailPage() {
   const { id } = useParams<{ id: string }>();
   const ingredient = id ? getIngredientById(id) : undefined;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
 
   if (!ingredient) {
     return (
