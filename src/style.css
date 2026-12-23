@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Moralerspace";
+  src: url("/fonts/MoralerspaceNeon-Regular.ttf") format("truetype");
+  font-display: swap;
+}
 @theme {
   --color-canvas: #111414;
   --color-surface-lowest: #0b0f0f;
@@ -26,7 +31,7 @@
 
   --font-heading: "Inter", "LINE Seed JP", system-ui, sans-serif;
   --font-sans: "Google Sans", "LINE Seed JP", system-ui, sans-serif;
-  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Source Code Pro", "Moralerspace", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-ledger: cubic-bezier(0.2, 0, 0, 1);
 }

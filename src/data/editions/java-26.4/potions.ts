@@ -1046,7 +1046,7 @@ export const potions: Potion[] = [
     color: "#8BAFE0",
     iconPath: "/images/potions/slowness.png",
     summary: "移動速度を低下させる。",
-    description: "移動速度を Lv.I で -15%、強化版（Lv.IV）で -60% 低下させる。",
+    description: "移動速度を Lv.I で 15%、強化版（Lv.IV）で 60% 低下させる。",
     brewable: true,
     canExtend: true,
     canEnhance: true,
@@ -1123,7 +1123,7 @@ export const potions: Potion[] = [
     iconPath: "/images/potions/weakness.png",
     summary: "近接攻撃力を低下させる。村人ゾンビの治療に必須。",
     description:
-      "近接攻撃力を -4 低下させる。水入り瓶から発酵したクモの目で直接醸造できる。村人ゾンビの治療時はスプラッシュポーションを使う。",
+      "近接攻撃力を 4(♥×2) 低下させる。水入り瓶から発酵したクモの目で直接醸造できる。村人ゾンビの治療時はスプラッシュポーションを使う。",
     brewable: true,
     canExtend: true,
     canEnhance: false,
@@ -1341,7 +1341,7 @@ export const potions: Potion[] = [
     description:
       "26.4 で追加。この効果を受けると、移動速度が低下し徐々に凍結ダメージを受ける。革の防具を装備している場合には効果を受けない。",
     brewable: true,
-    canExtend: false,
+    canExtend: true,
     canEnhance: false,
     introducedIn: "26.4",
     variants: [
@@ -1354,7 +1354,25 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: durationSec(180),
+        durationSec: durationSec(45),
+        get durationLabel() {
+          return {
+            normal: formatDuration(this.durationSec.normal),
+            splash: formatDuration(this.durationSec.splash),
+            lingering: formatDuration(this.durationSec.lingering),
+          };
+        },
+      },
+      {
+        tier: "extended",
+        level: 1,
+        get levelLabel() {
+          if (this.level === 0) {
+            return "効果なし";
+          }
+          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+        },
+        durationSec: durationSec(90),
         get durationLabel() {
           return {
             normal: formatDuration(this.durationSec.normal),
