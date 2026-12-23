@@ -315,7 +315,7 @@ export const ingredients: Ingredient[] = [
     version: VERSION,
     nameJa: "氷玉",
     nameEn: "Ice Ball",
-    reading: "くものす",
+    reading: "こおりだま",
     iconPath: "/images/ingredients/ice_ball.png",
     role: "effect",
     roleLabel: "効果材料",

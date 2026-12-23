@@ -84,7 +84,7 @@ export function IngredientsPage() {
           醸造材料一覧
         </h1>
         <p className="text-[14px] text-text-secondary">
-          各材料の役割と使用先ポーションを逆引きで確認できる。
+          各材料の役割と使用先ポーションを確認できます
         </p>
       </div>
 

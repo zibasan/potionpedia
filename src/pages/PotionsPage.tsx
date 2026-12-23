@@ -102,7 +102,7 @@ export function PotionsPage() {
           ポーション一覧
         </h1>
         <p className="text-[14px] text-text-secondary">
-          Minecraft Java Edition 26.4 準拠のポーション効果・持続時間・強化可否を一覧で確認できる。
+          ポーション効果・持続時間・強化可否を一覧で確認できます
         </p>
       </div>
 
