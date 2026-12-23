@@ -70,7 +70,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
       onClick={onClose}
     >
       <div
-        className="animate-ledger-enter flex max-h-[85vh] w-full max-w-[680px] flex-col rounded-[8px] border border-outline-variant bg-surface-lowest"
+        className="animate-ledger-enter flex max-h-[85vh] w-full max-w-170 flex-col rounded-lg border border-outline-variant bg-surface-lowest"
         onClick={(e) => e.stopPropagation()}
       >
         {/* モーダルヘッダー */}
@@ -88,7 +88,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
             type="button"
             onClick={onClose}
             aria-label="閉じる"
-            className="flex h-8 w-8 items-center justify-center rounded-[6px] text-text-secondary transition-colors duration-120 hover:bg-surface-high hover:text-text-primary"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors duration-120 hover:bg-surface-high hover:text-text-primary"
           >
             <X className="h-4.5 w-4.5" />
           </button>
@@ -96,11 +96,11 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
 
         {/* タブ切替 */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant px-5 py-3">
-          <div className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5">
+          <div className="inline-flex rounded-md border border-outline-variant bg-surface-low p-0.5">
             <button
               type="button"
               onClick={() => setTab("give")}
-              className={`rounded-[4px] px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
+              className={`rounded-sm px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 ${
                 tab === "give"
                   ? "bg-accent-primary text-accent-primary-fg"
                   : "text-text-secondary hover:text-text-primary"
@@ -112,7 +112,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
               type="button"
               onClick={() => setTab("effect")}
               disabled={potion.effectId.length === 0}
-              className={`rounded-[4px] px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 disabled:cursor-not-allowed disabled:opacity-40 ${
+              className={`rounded-sm px-3 py-1.5 text-[13px] font-bold transition-colors duration-120 disabled:cursor-not-allowed disabled:opacity-40 ${
                 tab === "effect"
                   ? "bg-accent-primary text-accent-primary-fg"
                   : "text-text-secondary hover:text-text-primary"
@@ -123,13 +123,13 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
           </div>
 
           {tab === "give" && (
-            <div className="inline-flex rounded-[6px] border border-outline-variant bg-surface-low p-0.5">
+            <div className="inline-flex rounded-md border border-outline-variant bg-surface-low p-0.5">
               {(["normal", "splash", "lingering"] as PotionForm[]).map((f) => (
                 <button
                   key={f}
                   type="button"
                   onClick={() => setForm(f)}
-                  className={`rounded-[4px] px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
+                  className={`rounded-sm px-2.5 py-1 text-[12px] font-bold transition-colors duration-120 ${
                     form === f
                       ? "bg-accent-secondary text-accent-secondary-fg"
                       : "text-text-secondary hover:text-text-primary"
@@ -154,7 +154,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
                 return (
                   <div
                     key={key}
-                    className="flex flex-col gap-2 rounded-[6px] border border-outline-variant bg-surface-low p-3"
+                    className="flex flex-col gap-2 rounded-md border border-outline-variant bg-surface-low p-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2 text-[13px] font-bold text-text-primary">
@@ -181,7 +181,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
                         )}
                       </button>
                     </div>
-                    <code className="block overflow-x-auto rounded-[4px] border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
+                    <code className="block overflow-x-auto rounded-sm border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
                       {cmd}
                     </code>
                   </div>
@@ -190,7 +190,8 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
             : potion.variants.flatMap((variant) =>
                 potion.effectId.map((effectId) => {
                   const duration = variant.durationSec.normal;
-                  const amp = Math.max(0, variant.level - 1);
+                  const effectLevel = variant.effectLevels?.[effectId] ?? variant.level;
+                  const amp = Math.max(0, effectLevel - 1);
                   const durationArg = duration === 0 ? "1" : String(duration ?? 30);
                   const cmd = `/effect give @s ${effectId} ${durationArg} ${amp}`;
                   const key = `effect-${variant.tier}-${effectId}`;
@@ -199,7 +200,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
                   return (
                     <div
                       key={key}
-                      className="flex flex-col gap-2 rounded-[6px] border border-outline-variant bg-surface-low p-3"
+                      className="flex flex-col gap-2 rounded-md border border-outline-variant bg-surface-low p-3"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2 text-[13px] font-bold text-text-primary">
@@ -229,7 +230,7 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
                           )}
                         </button>
                       </div>
-                      <code className="block overflow-x-auto rounded-[4px] border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
+                      <code className="block overflow-x-auto rounded-sm border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
                         {cmd}
                       </code>
                     </div>

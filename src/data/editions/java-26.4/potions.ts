@@ -816,7 +816,7 @@ export const potions: Potion[] = [
     category: "other",
     color: "#99453A",
     iconPath: "/images/potions/turtle_master.png",
-    summary: "非常に高い耐性と強い移動速度低下を同時に付与する。",
+    summary: "非常に高い耐性と強い移動速度低下を同時に得る。",
     description:
       "耐性 III（ダメージ -60%）と移動速度低下 IV（-60%）を同時に得る。強化版は耐性 IV（-80%）と速度低下 VI（-90%）になる。",
     brewable: true,
@@ -826,11 +826,12 @@ export const potions: Potion[] = [
       {
         tier: "base",
         level: 1,
+        effectLevels: {
+          "minecraft:resistance": 3,
+          "minecraft:slowness": 4,
+        },
         get levelLabel() {
-          if (this.level === 0) {
-            return "効果なし";
-          }
-          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+          return `耐性 Lv.III / 移動速度低下 Lv.IV`;
         },
         durationSec: durationSec(20),
         get durationLabel() {
@@ -845,11 +846,12 @@ export const potions: Potion[] = [
       {
         tier: "extended",
         level: 1,
+        effectLevels: {
+          "minecraft:resistance": 3,
+          "minecraft:slowness": 4,
+        },
         get levelLabel() {
-          if (this.level === 0) {
-            return "効果なし";
-          }
-          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+          return `耐性 Lv.III / 移動速度低下 Lv.IV`;
         },
         durationSec: durationSec(40),
         get durationLabel() {
@@ -864,11 +866,12 @@ export const potions: Potion[] = [
       {
         tier: "enhanced",
         level: 2,
+        effectLevels: {
+          "minecraft:resistance": 4,
+          "minecraft:slowness": 6,
+        },
         get levelLabel() {
-          if (this.level === 0) {
-            return "効果なし";
-          }
-          return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
+          return `耐性 Lv.IV / 移動速度低下 Lv.VI`;
         },
         durationSec: durationSec(20),
         get durationLabel() {
@@ -1325,7 +1328,7 @@ export const potions: Potion[] = [
     brewable: true,
     canExtend: false,
     canEnhance: false,
-    introducedIn: "1.21",
+    introducedIn: "26.4",
     variants: [
       {
         tier: "base",

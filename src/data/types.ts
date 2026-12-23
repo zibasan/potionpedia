@@ -47,6 +47,7 @@ export interface PotionVariantSpec {
   tier: PotionTier;
   level: number;
   levelLabel: string;
+  effectLevels?: Record<string, number>;
   durationSec: Record<PotionForm, number | null>;
   durationLabel: Record<PotionForm, string>;
   note?: string;

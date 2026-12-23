@@ -13,7 +13,12 @@ import {
   getPrimaryBrewingPath,
   getRecipesForOutput,
 } from "../data/queries";
-import { BREWING_KIND_LABELS, CATEGORY_LABELS, type PotionTier } from "../data/types";
+import {
+  BREWING_KIND_LABELS,
+  CATEGORY_LABELS,
+  type PotionTier,
+  type PotionVariantSpec,
+} from "../data/types";
 
 const TIER_LABELS: Record<PotionTier, string> = {
   base: "基本",
@@ -71,17 +76,16 @@ function formatSecShort(sec: number): string {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
-function getEffectLevelSummaries(
-  variants: { level: number; durationSec: { normal: number | null } }[],
-) {
+function getEffectLevelSummaries(variants: PotionVariantSpec[], effectId: string) {
   const byLevel = new Map<number, number[]>();
   for (const v of variants) {
-    if (v.level <= 0) continue;
+    const level = v.effectLevels?.[effectId] ?? v.level;
+    if (level <= 0) continue;
     const sec = v.durationSec.normal;
     if (sec === null) continue;
-    const arr = byLevel.get(v.level) ?? [];
+    const arr = byLevel.get(level) ?? [];
     if (!arr.includes(sec)) arr.push(sec);
-    byLevel.set(v.level, arr);
+    byLevel.set(level, arr);
   }
   return [...byLevel.entries()]
     .sort(([a], [b]) => a - b)
@@ -199,12 +203,6 @@ export function PotionDetailPage() {
           {/* 付与されるエフェクトの概要 */}
           {potion.effectId.length > 0 &&
             (() => {
-              const levelSummaries = getEffectLevelSummaries(potion.variants);
-              const minLv = levelSummaries[0]?.roman;
-              const maxLv = levelSummaries[levelSummaries.length - 1]?.roman;
-              const rangeLabel =
-                minLv && maxLv ? (minLv === maxLv ? minLv : `${minLv} ~ ${maxLv}`) : null;
-
               return (
                 <div className="flex flex-col gap-2 border-t border-outline-variant/60 pt-4">
                   <span className="text-[12px] font-bold text-text-secondary">
@@ -217,6 +215,11 @@ export function PotionDetailPage() {
                         type: potion.category === "debuff" ? "debuff" : "buff",
                       };
                       const nameColor = meta.type === "buff" ? "text-sky-400" : "text-red-400";
+                      const levelSummaries = getEffectLevelSummaries(potion.variants, effectId);
+                      const minLv = levelSummaries[0]?.roman;
+                      const maxLv = levelSummaries[levelSummaries.length - 1]?.roman;
+                      const rangeLabel =
+                        minLv && maxLv ? (minLv === maxLv ? minLv : `${minLv}, ${maxLv}`) : null;
 
                       return (
                         <div
