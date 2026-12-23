@@ -72,7 +72,7 @@ export const ingredients: Ingredient[] = [
     reading: "かやく",
     iconPath: "/images/ingredients/gunpowder.png",
     role: "container",
-    roleLabel: "投擲変換",
+    roleLabel: "スプラッシュ化",
     description: "通常のポーションを投擲可能なスプラッシュポーションに変換する。",
     effectSummary: "通常ポーション → スプラッシュポーション",
   },
@@ -86,7 +86,7 @@ export const ingredients: Ingredient[] = [
     reading: "どらごんぶれす",
     iconPath: "/images/ingredients/dragon_breath.png",
     role: "container",
-    roleLabel: "残留変換",
+    roleLabel: "残留化",
     description:
       "スプラッシュポーションを地面に効果範囲を残す残留ポーションに変換する。効果時間は通常の1/4になる。",
     effectSummary: "スプラッシュポーション → 残留ポーション",

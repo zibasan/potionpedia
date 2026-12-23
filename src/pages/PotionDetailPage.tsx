@@ -77,24 +77,38 @@ function formatSecShort(sec: number): string {
 }
 
 function getEffectLevelSummaries(variants: PotionVariantSpec[], effectId: string) {
-  const byLevel = new Map<number, number[]>();
+  const byLevel = new Map<number, { normal: number[]; lingering: number[] }>();
   for (const v of variants) {
     const level = v.effectLevels?.[effectId] ?? v.level;
     if (level <= 0) continue;
     const sec = v.durationSec.normal;
     if (sec === null) continue;
-    const arr = byLevel.get(level) ?? [];
-    if (!arr.includes(sec)) arr.push(sec);
-    byLevel.set(level, arr);
+    const durations = byLevel.get(level) ?? { normal: [], lingering: [] };
+    if (!durations.normal.includes(sec)) durations.normal.push(sec);
+    if (
+      v.durationSec.lingering !== null &&
+      !durations.lingering.includes(v.durationSec.lingering)
+    ) {
+      durations.lingering.push(v.durationSec.lingering);
+    }
+    byLevel.set(level, durations);
   }
   return [...byLevel.entries()]
     .sort(([a], [b]) => a - b)
-    .map(([level, secs]) => {
-      const sorted = [...secs].sort((a, b) => a - b);
-      const timeText =
-        sorted.length === 1
+    .map(([level, durations]) => {
+      const formatRange = (secs: number[]) => {
+        const sorted = [...secs].sort((a, b) => a - b);
+        return sorted.length === 1
           ? formatSecShort(sorted[0])
           : `${formatSecShort(sorted[0])} ~ ${formatSecShort(sorted[sorted.length - 1])}`;
+      };
+      const normalText = formatRange(durations.normal);
+      const lingeringText =
+        durations.lingering.length > 0 ? formatRange(durations.lingering) : null;
+      const timeText =
+        lingeringText && lingeringText !== normalText
+          ? `${normalText} / 残留 ${lingeringText}`
+          : normalText;
       return { level, roman: toRoman(level), timeText };
     });
 }
@@ -458,7 +472,7 @@ export function PotionDetailPage() {
                     <div className="text-[13px] font-bold text-text-primary">
                       {modifiers.splashIngredient.nameJa}（スプラッシュ化）
                     </div>
-                    <div className="text-[12px] text-text-secondary">投擲可能な形態へ変換</div>
+                    <div className="text-[12px] text-text-secondary">スプラッシュ化する</div>
                   </div>
                 </Link>
               )}
@@ -479,7 +493,7 @@ export function PotionDetailPage() {
                       {modifiers.lingeringIngredient.nameJa}（残留化）
                     </div>
                     <div className="text-[12px] text-text-secondary">
-                      スプラッシュ版を残留形態へ変換
+                      スプラッシュポーションを残留化する
                     </div>
                   </div>
                 </Link>

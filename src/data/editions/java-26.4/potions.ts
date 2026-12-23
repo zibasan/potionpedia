@@ -418,7 +418,11 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: durationSec(0),
+        durationSec: {
+          normal: 0,
+          splash: 0,
+          lingering: 5,
+        },
         get durationLabel() {
           return {
             normal: formatDuration(this.durationSec.normal),
@@ -437,7 +441,11 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: durationSec(0),
+        durationSec: {
+          normal: 0,
+          splash: 0,
+          lingering: 5,
+        },
         get durationLabel() {
           return {
             normal: formatDuration(this.durationSec.normal),
@@ -898,9 +906,9 @@ export const potions: Potion[] = [
     category: "debuff",
     color: "#87A363",
     iconPath: "/images/potions/poison.png",
-    summary: "体力を継続的に削る（残り1未満にはならない）。",
+    summary: "体力が残り 1 になるまで、体力を継続的に削る。",
     description:
-      "継続ダメージを与えるが、体力は 1 (♥×0.5) で止まり死亡はしない。アンデッドとクモには無効。",
+      "体力が残り 1(♥×0.5) になるまで、1.25 秒ごとに 1 ダメージを与える。Lv.II では 0.4 秒ごとに 1 ダメージを与える。アンデッドモブ、クモ、洞窟グモ、オウムガイ、ボスモブには無効。",
     brewable: true,
     canExtend: true,
     canEnhance: true,
@@ -972,9 +980,8 @@ export const potions: Potion[] = [
     category: "debuff",
     color: "#A9656A",
     iconPath: "/images/potions/harming.png",
-    summary: "即座にダメージを与える（アンデッドは回復）。",
-    description:
-      "防具を貫通する魔法ダメージを即座に与える。Lv.I で 6 (♥×3)、Lv.II で 12 (♥×6)。アンデッドモブには逆に回復効果となる。",
+    summary: "即座にダメージを与える。アンデッドモブは回復する。",
+    description: "6 (♥×3) ～ 12 (♥×6) のダメージを即時に与える。アンデッドモブは逆に回復する。",
     brewable: true,
     canExtend: false,
     canEnhance: true,
@@ -988,7 +995,11 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: durationSec(0),
+        durationSec: {
+          normal: 0,
+          splash: 0,
+          lingering: 5,
+        },
         get durationLabel() {
           return {
             normal: formatDuration(this.durationSec.normal),
@@ -1007,7 +1018,11 @@ export const potions: Potion[] = [
           }
           return `Lv.${ROMAN_NUMERAL[this.level] ?? this.level}`;
         },
-        durationSec: durationSec(0),
+        durationSec: {
+          normal: 0,
+          splash: 0,
+          lingering: 5,
+        },
         get durationLabel() {
           return {
             normal: formatDuration(this.durationSec.normal),

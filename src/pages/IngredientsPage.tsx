@@ -15,7 +15,7 @@ const ROLE_OPTIONS: { value: "all" | Ingredient["role"]; label: string }[] = [
   { value: "base", label: "ベース触媒" },
   { value: "effect", label: "効果材料" },
   { value: "modifier", label: "延長・強化・反転" },
-  { value: "container", label: "投擲・残留変換" },
+  { value: "container", label: "スプラッシュ・残留変換" },
 ];
 
 const ROLE_TONES: Record<Ingredient["role"], "neutral" | "teal" | "copper" | "warning"> = {
