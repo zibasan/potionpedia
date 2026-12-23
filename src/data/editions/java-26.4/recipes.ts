@@ -181,6 +181,15 @@ export const recipes: BrewingRecipe[] = [
     outputPotionId: "weaving",
     kind: "effect",
   },
+  {
+    id: "awkward_to_freezing",
+    edition: EDITION,
+    version: VERSION,
+    inputPotionId: "awkward",
+    ingredientId: "ice_ball",
+    outputPotionId: "freezing",
+    kind: "effect",
+  },
 
   // ===== 発酵したクモの目による反転・変化 =====
   {

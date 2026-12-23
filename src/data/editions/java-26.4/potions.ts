@@ -171,7 +171,7 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#33EBFF",
     iconPath: "/images/potions/swiftness.png",
-    summary: "移動速度を 20%～40% 上昇させる。",
+    summary: "移動速度を 20% ～ 40% 上昇させる。",
     description:
       "移動速度、ダッシュ速度、ジャンプ距離を +20% ～ +40% 上昇させる。探索や戦闘の機動力を高めたいときに有効。",
     brewable: true,
@@ -248,9 +248,9 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#FDFF84",
     iconPath: "/images/potions/leaping.png",
-    summary: "ジャンプの高さと落下耐性を高める。",
+    summary: "ジャンプ力を高くする。",
     description:
-      "跳躍力を上昇させ、落下ダメージを軽減する。Lv.I では約1.5ブロック、Lv.II では約2.5ブロックの高さまで跳べる。",
+      "ジャンプ力を高め、ノーダメージで飛び降りられる高度上限が高くなる。最大+1.25ブロックの高さまで跳べる。",
     brewable: true,
     canExtend: true,
     canEnhance: true,
@@ -272,7 +272,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
-        note: "落下ダメージ -1",
+        note: "+0.5ブロック分, 安全落下高度 +1",
       },
       {
         tier: "extended",
@@ -291,7 +291,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
-        note: "落下ダメージ -1",
+        note: "+0.5ブロック分, 安全落下高度 +1",
       },
       {
         tier: "enhanced",
@@ -310,7 +310,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
-        note: "落下ダメージ -2",
+        note: "+1.25ブロック分, 安全落下高度 +2",
       },
     ],
   },
@@ -325,9 +325,9 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#FFC700",
     iconPath: "/images/potions/strength.png",
-    summary: "近接攻撃のダメージを上昇させる。",
+    summary: "近接攻撃のダメージを 3～6 上昇させる。",
     description:
-      "近接攻撃力を Lv.I で +3、Lv.II で +6 上昇させる。ボス戦やトライアルチャンバーでの戦闘に強力。",
+      "近接攻撃力を +3(♥×1.5) ～ +6(♥×3) 上昇させる。ボス戦やトライアルチャンバーでの戦闘に強力。",
     brewable: true,
     canExtend: true,
     canEnhance: true,
@@ -349,7 +349,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
-        note: "攻撃力 +3",
+        note: "攻撃力 +3(♥×1.5)",
       },
       {
         tier: "extended",
@@ -368,7 +368,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
-        note: "攻撃力 +3",
+        note: "攻撃力 +3(♥×1.5)",
       },
       {
         tier: "enhanced",
@@ -387,7 +387,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
-        note: "攻撃力 +6",
+        note: "攻撃力 +6(♥×3)",
       },
     ],
   },
@@ -402,9 +402,9 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#F82423",
     iconPath: "/images/potions/healing.png",
-    summary: "体力を即座に回復する（アンデッドにはダメージ）。",
+    summary: "体力を即座に回復する。アンデッドモブにはダメージを与える。",
     description:
-      "体力を即座に回復する。Lv.I で 4 (♥×2)、Lv.II で 8 (♥×4) 回復する。ゾンビやスケルトンなどアンデッドモブには逆にダメージを与える。",
+      "体力を即時に 4 (♥×2) ～ 8 (♥×4) 回復する。ゾンビやスケルトンなどアンデッドモブにはダメージを与える。",
     brewable: true,
     canExtend: false,
     canEnhance: true,
@@ -462,7 +462,7 @@ export const potions: Potion[] = [
     iconPath: "/images/potions/regeneration.png",
     summary: "体力を継続的に回復する。",
     description:
-      "一定間隔で体力を回復する。Lv.I は 2.5秒ごとに 1 回復、Lv.II は 1.25秒ごとに 1 回復する。",
+      '一定間隔で体力を回復する。Lv.I は "2.5秒"ごとに 1(♥×0.5) 回復、Lv.II は "1.25秒"ごとに 1 回復する。',
     brewable: true,
     canExtend: true,
     canEnhance: true,
@@ -484,6 +484,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
+        note: "体力 +1 / 2.5秒",
       },
       {
         tier: "extended",
@@ -502,6 +503,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
+        note: "体力 +1 / 2.5秒",
       },
       {
         tier: "enhanced",
@@ -520,6 +522,7 @@ export const potions: Potion[] = [
             lingering: formatDuration(this.durationSec.lingering),
           };
         },
+        note: "体力 +1 / 1.25秒",
       },
     ],
   },
@@ -534,9 +537,9 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#FF9900",
     iconPath: "/images/potions/fire_resistance.png",
-    summary: "炎・溶岩・マグマブロックのダメージを無効化する。",
+    summary: "炎、マグマ(ブロック)などのダメージを無効化する。",
     description:
-      "炎、溶岩、ブレイズの火球などによる火炎ダメージを完全に防ぐ。ネザー探索の必須アイテム。",
+      "炎、マグマ(ブロック)、ブレイズの間接攻撃などによる火炎ダメージを完全に防ぐ。ネザー探索の必須アイテム。",
     brewable: true,
     canExtend: true,
     canEnhance: false,
@@ -590,8 +593,8 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#98DAC0",
     iconPath: "/images/potions/water_breathing.png",
-    summary: "水中で酸素ゲージが減らなくなる。",
-    description: "水中で溺れることを防ぐ。海底神殿の攻略や水中建築に便利。",
+    summary: "水中で溺れることを防ぐ。",
+    description: "水中で酸素ゲージが減らなくなる。海底神殿の攻略や水中建築に便利。",
     brewable: true,
     canExtend: true,
     canEnhance: false,
@@ -646,7 +649,7 @@ export const potions: Potion[] = [
     color: "#C2FF66",
     iconPath: "/images/potions/night_vision.png",
     summary: "暗闇や水中でも明るく見えるようになる。",
-    description: "洞窟・夜間・水中など光量が低い場所でも視界を確保できる。",
+    description: "水中を含むすべての場所で視界を最大まで明るくする。洞窟や夜の探索に便利。",
     brewable: true,
     canExtend: true,
     canEnhance: false,
@@ -700,8 +703,8 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#F6F6F6",
     iconPath: "/images/potions/invisibility.png",
-    summary: "姿が透明になり、敵から発見されにくくなる。",
-    description: "エンティティの本体を透明化する。防具や手持ちアイテムは見える点に注意。",
+    summary: "エンティティの本体のみを透明にする。",
+    description: "エンティティの本体を透明化する。装備やアイテムは透明にならない。",
     brewable: true,
     canExtend: true,
     canEnhance: false,
@@ -755,9 +758,9 @@ export const potions: Potion[] = [
     category: "buff",
     color: "#F3CFB9",
     iconPath: "/images/potions/slow_falling.png",
-    summary: "落下速度を大幅に抑え、落下ダメージを無効化する。",
+    summary: "落下速度を低下させ、落下ダメージを無効化する。",
     description:
-      "羽のようにゆっくり落下し、着地時のダメージを受けない。エンドシティ探索や高所作業で非常に有効。",
+      "落下速度を大幅に抑え、落下ダメージを無効にする。エンドシティ探索や高所作業で非常に有効。",
     brewable: true,
     canExtend: true,
     canEnhance: false,

@@ -305,7 +305,22 @@ export const ingredients: Ingredient[] = [
     role: "effect",
     roleLabel: "効果材料",
     description:
-      "1.21 で追加。奇妙なポーションに投入すると、対象が死亡したときにクモの巣を設置する織糸のポーションになる。",
-    effectSummary: "奇妙なポーション → 織糸のポーション",
+      "1.21 で追加。奇妙なポーションに投入すると、対象が死亡したときにクモの巣を設置する巣張りのポーションになる。",
+    effectSummary: "奇妙なポーション → 巣張りのポーション",
+  },
+  {
+    id: "ice_ball",
+    minecraftId: "minecraft:ice_ball",
+    edition: EDITION,
+    version: VERSION,
+    nameJa: "氷玉",
+    nameEn: "Ice Ball",
+    reading: "くものす",
+    iconPath: "/images/ingredients/ice_ball.png",
+    role: "effect",
+    roleLabel: "効果材料",
+    description:
+      "26.4 で追加。奇妙なポーションに加えると、凍結ダメージを与える凍結のポーションになる。",
+    effectSummary: "奇妙なポーション → 凍結のポーション",
   },
 ];
