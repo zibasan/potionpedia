@@ -224,11 +224,13 @@ export function PotionDetailPage() {
                   </span>
                   <div className="flex flex-col gap-2">
                     {potion.effectId.map((effectId) => {
+                      const effectKey = effectId.replace(/^minecraft:/, "");
                       const meta = EFFECT_META[effectId] ?? {
-                        name: effectId.replace(/^minecraft:/, ""),
+                        name: effectKey,
                         type: potion.category === "debuff" ? "debuff" : "buff",
                       };
                       const nameColor = meta.type === "buff" ? "text-sky-400" : "text-red-400";
+                      const fallbackColor = meta.type === "buff" ? "#38bdf8" : "#f87171";
                       const levelSummaries = getEffectLevelSummaries(potion.variants, effectId);
                       const minLv = levelSummaries[0]?.roman;
                       const maxLv = levelSummaries[levelSummaries.length - 1]?.roman;
@@ -241,9 +243,18 @@ export function PotionDetailPage() {
                           className="flex flex-col gap-1.5 rounded-md border border-outline-variant bg-surface-low px-3 py-2.5"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className={`text-[14px] font-bold ${nameColor}`}>
-                              {meta.name}
-                            </span>
+                            <div className="flex items-center gap-2">
+                              <ItemIcon
+                                src={`/images/effects/${effectKey}.png`}
+                                alt={meta.name}
+                                kind="effect"
+                                color={fallbackColor}
+                                size="sm"
+                              />
+                              <span className={`text-[14px] font-bold ${nameColor}`}>
+                                {meta.name}
+                              </span>
+                            </div>
                             {rangeLabel && (
                               <Badge tone={meta.type === "buff" ? "teal" : "error"} mono>
                                 {rangeLabel}

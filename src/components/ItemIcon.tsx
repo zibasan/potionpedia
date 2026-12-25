@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { FlaskConical, Sparkles } from "lucide-react";
+import { FlaskConical, Package, Sparkles } from "lucide-react";
 
 interface ItemIconProps {
   src: string;
   alt: string;
-  kind: "potion" | "ingredient";
+  kind: "potion" | "ingredient" | "effect";
   color?: string;
   size?: "sm" | "md" | "lg";
   className?: string;
@@ -46,8 +46,10 @@ export function ItemIcon({
         />
       ) : kind === "potion" ? (
         <FlaskConical className={ICON_SIZES[size]} style={{ color }} strokeWidth={1.75} />
+      ) : kind === "effect" ? (
+        <Sparkles className={ICON_SIZES[size]} style={{ color }} strokeWidth={1.75} />
       ) : (
-        <Sparkles className={ICON_SIZES[size]} style={{ color: "#FFB59D" }} strokeWidth={1.75} />
+        <Package className={ICON_SIZES[size]} style={{ color: "#FFB59D" }} strokeWidth={1.75} />
       )}
     </div>
   );
