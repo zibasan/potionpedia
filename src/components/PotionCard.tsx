@@ -35,6 +35,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
             alt={potion.nameJa}
             kind="potion"
             color={potion.color}
+            form={form}
             size="sm"
           />
           <div className="min-w-0 flex-1">
@@ -95,6 +96,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
           alt={potion.nameJa}
           kind="potion"
           color={potion.color}
+          form={form}
           size="md"
         />
         <div className="min-w-0 flex-1">

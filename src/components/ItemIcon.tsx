@@ -6,6 +6,7 @@ interface ItemIconProps {
   alt: string;
   kind: "potion" | "ingredient" | "effect";
   color?: string;
+  form?: "normal" | "splash" | "lingering";
   size?: "sm" | "md" | "lg";
   className?: string;
 }
@@ -22,25 +23,71 @@ const ICON_SIZES = {
   lg: "h-7 w-7",
 };
 
+const POTION_BOTTLE_SRCS = {
+  normal: "/images/potions/potion.png",
+  splash: "/images/potions/splash_potion.png",
+  lingering: "/images/potions/lingering_potion.png",
+} as const;
+const POTION_OVERLAY_SRC = "/images/potions/potion_overlay.png";
+
 export function ItemIcon({
   src,
   alt,
   kind,
   color = "#6BD8CB",
+  form = "normal",
   size = "md",
   className = "",
 }: ItemIconProps) {
   const [failed, setFailed] = useState(false);
+  const bottleSrc = POTION_BOTTLE_SRCS[form];
 
   return (
     <div
       className={`relative flex shrink-0 items-center justify-center border border-outline-variant bg-surface-low overflow-hidden ${SIZE_CLASSES[size]} ${className}`}
       title={alt}
     >
-      {!failed ? (
+      {kind === "potion" && !failed ? (
+        <div className="relative h-full w-full p-1">
+          {/* 中身レイヤー：potion_overlay.png の形にクリップし、固有色 × グレースケール陰影で乗算合成 */}
+          <div
+            className="relative h-full w-full overflow-hidden"
+            style={{
+              backgroundColor: color,
+              maskImage: `url(${POTION_OVERLAY_SRC})`,
+              WebkitMaskImage: `url(${POTION_OVERLAY_SRC})`,
+              maskSize: "contain",
+              WebkitMaskSize: "contain",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+              maskPosition: "center",
+              WebkitMaskPosition: "center",
+            }}
+          >
+            <img
+              src={POTION_OVERLAY_SRC}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="h-full w-full object-contain mix-blend-multiply [image-rendering:pixelated]"
+              onError={() => setFailed(true)}
+            />
+          </div>
+
+          {/* ガラス瓶レイヤー：外枠を最前面に重ねる */}
+          <img
+            src={bottleSrc}
+            alt={alt}
+            draggable={false}
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain p-1 [image-rendering:pixelated]"
+            onError={() => setFailed(true)}
+          />
+        </div>
+      ) : !failed ? (
         <img
           src={src}
           alt={alt}
+          draggable={false}
           className="h-full w-full object-contain p-1 [image-rendering:pixelated]"
           onError={() => setFailed(true)}
         />

@@ -15,11 +15,11 @@ export const potions: Potion[] = [
     nameEn: "Water Bottle",
     reading: "みずいりびん",
     category: "base",
-    color: "#3F76E4",
+    color: "#385DC6",
     iconPath: "/images/potions/water.png",
     summary: "ガラス瓶に水を汲んだ、すべてのポーションのベース。",
     description:
-      "ガラス瓶に水を汲んだもの。ここに素材を加えることで各種ポーションを醸造できる。この瓶に効果はない。",
+      "ガラス瓶に水を汲んだもの。ここに素材を加えることで各種ポーションを醸造できる。効果はないが、スプラッシュ状態や残留状態で火に投げると消火できる。",
     brewable: true,
     canExtend: false,
     canEnhance: false,
@@ -53,7 +53,7 @@ export const potions: Potion[] = [
     nameEn: "Awkward Potion",
     reading: "きみょうなぽーしょん",
     category: "base",
-    color: "#3F76E4",
+    color: "#385DC6",
     iconPath: "/images/potions/awkward.png",
     summary: "ほとんどの効果付きポーションのベース。",
     description:
@@ -91,7 +91,7 @@ export const potions: Potion[] = [
     nameEn: "Mundane Potion",
     reading: "ありふれたぽーしょん",
     category: "base",
-    color: "#3F76E4",
+    color: "#385DC6",
     iconPath: "/images/potions/mundane.png",
     summary: "効果なし。他ポーションの醸造にも使用できない。",
     description:
@@ -129,7 +129,7 @@ export const potions: Potion[] = [
     nameEn: "Thick Potion",
     reading: "のうこうなぽーしょん",
     category: "base",
-    color: "#3F76E4",
+    color: "#385DC6",
     iconPath: "/images/potions/thick.png",
     summary: "効果なし。他ポーションの醸造にも使用できない。",
     description:
@@ -822,7 +822,7 @@ export const potions: Potion[] = [
     nameEn: "Potion of the Turtle Master",
     reading: "たーとるますたーのぽーしょん",
     category: "other",
-    color: "#99453A",
+    color: "#8D82E6",
     iconPath: "/images/potions/turtle_master.png",
     summary: "非常に高い耐性と強い移動速度低下を同時に得る。",
     description:
@@ -1335,7 +1335,7 @@ export const potions: Potion[] = [
     nameEn: "Potion of Freezing",
     reading: "とうけつのぽーしょん",
     category: "debuff",
-    color: "#8C9B8C",
+    color: "#9EEEEE",
     iconPath: "/images/potions/infested.png",
     summary: "移動速度が低下し、徐々に凍結ダメージを受ける。",
     description:

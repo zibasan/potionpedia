@@ -66,6 +66,11 @@ body {
   select:disabled {
     cursor: not-allowed;
   }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
 }
 
 #root {

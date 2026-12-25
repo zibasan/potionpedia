@@ -16,9 +16,16 @@ import {
 import {
   BREWING_KIND_LABELS,
   CATEGORY_LABELS,
+  type PotionForm,
   type PotionTier,
   type PotionVariantSpec,
 } from "../data/types";
+
+const FORM_OPTIONS: { value: PotionForm; label: string }[] = [
+  { value: "normal", label: "通常" },
+  { value: "splash", label: "スプラッシュ" },
+  { value: "lingering", label: "残留" },
+];
 
 const TIER_LABELS: Record<PotionTier, string> = {
   base: "基本",
@@ -36,16 +43,16 @@ const EFFECT_META: Record<string, { name: string; type: "buff" | "debuff" }> = {
   "minecraft:water_breathing": { name: "水中呼吸", type: "buff" },
   "minecraft:night_vision": { name: "暗視", type: "buff" },
   "minecraft:invisibility": { name: "透明化", type: "buff" },
-  "minecraft:slow_falling": { name: "低速落下", type: "buff" },
+  "minecraft:slow_falling": { name: "落下速度低下", type: "buff" },
   "minecraft:resistance": { name: "耐性", type: "buff" },
   "minecraft:poison": { name: "毒", type: "debuff" },
   "minecraft:instant_damage": { name: "即時ダメージ", type: "debuff" },
   "minecraft:slowness": { name: "移動速度低下", type: "debuff" },
   "minecraft:weakness": { name: "弱体化", type: "debuff" },
   "minecraft:wind_charged": { name: "蓄風", type: "debuff" },
-  "minecraft:oozing": { name: "スライム化", type: "debuff" },
+  "minecraft:oozing": { name: "滲出", type: "debuff" },
   "minecraft:infested": { name: "虫食い", type: "debuff" },
-  "minecraft:weaving": { name: "織糸", type: "debuff" },
+  "minecraft:weaving": { name: "巣張り", type: "debuff" },
   "minecraft:freezing": { name: "凍結", type: "debuff" },
   "minecraft:luck": { name: "幸運", type: "buff" },
 };
@@ -118,6 +125,7 @@ export function PotionDetailPage() {
   const potion = id ? getPotionById(id) : undefined;
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [isCommandModalOpen, setIsCommandModalOpen] = useState(false);
+  const [form, setForm] = useState<PotionForm>("normal");
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -176,6 +184,7 @@ export function PotionDetailPage() {
               alt={potion.nameJa}
               kind="potion"
               color={potion.color}
+              form={form}
               size="lg"
             />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -204,6 +213,28 @@ export function PotionDetailPage() {
               {potion.canEnhance ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
               強化{potion.canEnhance ? "可" : "不可"}
             </Badge>
+          </div>
+
+          {/* 種類切替（通常 / スプラッシュ / 残留） */}
+          <div
+            className="inline-flex w-full rounded-md border border-outline-variant bg-surface-low p-0.5"
+            role="group"
+            aria-label="ポーションの種類"
+          >
+            {FORM_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setForm(opt.value)}
+                className={`flex-1 rounded-sm px-2.5 py-1.5 text-[12px] font-bold transition-colors duration-120 ${
+                  form === opt.value
+                    ? "bg-accent-primary text-accent-primary-fg"
+                    : "text-text-secondary hover:text-text-primary"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
 
           <p className="text-[14px] leading-5.5 text-text-primary">{potion.description}</p>
@@ -334,9 +365,33 @@ export function PotionDetailPage() {
                   <tr className="border-b border-outline-variant text-[12px] font-bold text-text-secondary">
                     <th className="py-2 pr-4">種類</th>
                     <th className="py-2 px-4">効果レベル</th>
-                    <th className="py-2 px-4">通常</th>
-                    <th className="py-2 px-4">スプラッシュ</th>
-                    <th className="py-2 px-4">残留</th>
+                    <th
+                      className={`py-2 px-4 transition-colors duration-120 ${
+                        form === "normal"
+                          ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
+                          : ""
+                      }`}
+                    >
+                      通常
+                    </th>
+                    <th
+                      className={`py-2 px-4 transition-colors duration-120 ${
+                        form === "splash"
+                          ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
+                          : ""
+                      }`}
+                    >
+                      スプラッシュ
+                    </th>
+                    <th
+                      className={`py-2 px-4 transition-colors duration-120 ${
+                        form === "lingering"
+                          ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
+                          : ""
+                      }`}
+                    >
+                      残留
+                    </th>
                     <th className="py-2 pl-4">備考</th>
                   </tr>
                 </thead>
@@ -352,13 +407,31 @@ export function PotionDetailPage() {
                       <td className="py-3 px-4 font-mono-num text-text-primary">
                         {variant.levelLabel}
                       </td>
-                      <td className="py-3 px-4 font-mono-num text-accent-primary">
+                      <td
+                        className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                          form === "normal"
+                            ? "bg-accent-primary/10 font-bold text-accent-primary"
+                            : "text-text-secondary"
+                        }`}
+                      >
                         {variant.durationLabel.normal}
                       </td>
-                      <td className="py-3 px-4 font-mono-num text-accent-primary">
+                      <td
+                        className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                          form === "splash"
+                            ? "bg-accent-primary/10 font-bold text-accent-primary"
+                            : "text-text-secondary"
+                        }`}
+                      >
                         {variant.durationLabel.splash}
                       </td>
-                      <td className="py-3 px-4 font-mono-num text-accent-secondary">
+                      <td
+                        className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                          form === "lingering"
+                            ? "bg-accent-primary/10 font-bold text-accent-primary"
+                            : "text-text-secondary"
+                        }`}
+                      >
                         {variant.durationLabel.lingering}
                       </td>
                       <td className="py-3 pl-4 text-[13px] text-text-secondary">
