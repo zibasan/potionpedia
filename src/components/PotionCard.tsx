@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { getPotionDisplayNames } from "../data/format";
 import { CATEGORY_LABELS, type Potion, type PotionForm, type PotionTier } from "../data/types";
 import { Badge } from "./Badge";
 import { ItemIcon } from "./ItemIcon";
@@ -22,6 +23,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
   const levelLabel = matchedVariant?.levelLabel ?? "—";
   const durationLabel = matchedVariant?.durationLabel[form] ?? "—";
   const hasTier = Boolean(matchedVariant);
+  const { nameJa, nameEn } = getPotionDisplayNames(potion, form);
 
   if (layout === "list") {
     return (
@@ -32,7 +34,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <ItemIcon
             src={potion.iconPath}
-            alt={potion.nameJa}
+            alt={nameJa}
             kind="potion"
             color={potion.color}
             form={form}
@@ -41,10 +43,10 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="truncate text-[15px] font-bold leading-5 text-text-primary group-hover:text-accent-primary">
-                {potion.nameJa}
+                {nameJa}
               </h2>
               <span className="truncate font-mono-num text-[12px] text-text-secondary">
-                {potion.nameEn}
+                {nameEn}
               </span>
             </div>
             <p className="mt-0.5 truncate text-[13px] text-text-secondary">{potion.summary}</p>
@@ -93,7 +95,7 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
       <div className="flex items-start gap-3">
         <ItemIcon
           src={potion.iconPath}
-          alt={potion.nameJa}
+          alt={nameJa}
           kind="potion"
           color={potion.color}
           form={form}
@@ -102,10 +104,10 @@ export function PotionCard({ potion, form, tier = "base", layout = "grid" }: Pot
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <h2 className="truncate text-[16px] font-bold leading-5.5 text-text-primary group-hover:text-accent-primary">
-              {potion.nameJa}
+              {nameJa}
             </h2>
           </div>
-          <p className="truncate font-mono-num text-[12px] text-text-secondary">{potion.nameEn}</p>
+          <p className="truncate font-mono-num text-[12px] text-text-secondary">{nameEn}</p>
         </div>
       </div>
 

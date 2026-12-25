@@ -1436,7 +1436,7 @@ export const potions: Potion[] = [
     category: "other",
     color: "#385DC6",
     iconPath: "/images/potions/water.png",
-    summary: "ルートテーブルの幸運値を上昇させる（醸造不可）。",
+    summary: "コマンドでのみ入手可能。",
     description:
       "Java Edition に存在するが、コマンドで有効なエフェクトのIDが指定されていない場合にのみ入手できる。サバイバルでは醸造できない。",
     brewable: false,

@@ -5,6 +5,7 @@ import { Badge } from "../components/Badge";
 import { BrewingFlow } from "../components/BrewingFlow";
 import { ItemIcon } from "../components/ItemIcon";
 import { PotionCommandModal } from "../components/PotionCommandModal";
+import { getPotionDisplayNames } from "../data/format";
 import {
   getDerivedRecipes,
   getIngredientById,
@@ -150,6 +151,7 @@ export function PotionDetailPage() {
   const incomingRecipes = getRecipesForOutput(potion.id);
   const derivedRecipes = getDerivedRecipes(potion.id);
   const modifiers = getModifierSummary(potion);
+  const { nameJa, nameEn } = getPotionDisplayNames(potion, form);
 
   const handleCopyEffectId = async (effectId: string) => {
     try {
@@ -181,7 +183,7 @@ export function PotionDetailPage() {
           <div className="flex items-start gap-4">
             <ItemIcon
               src={potion.iconPath}
-              alt={potion.nameJa}
+              alt={nameJa}
               kind="potion"
               color={potion.color}
               form={form}
@@ -190,10 +192,10 @@ export function PotionDetailPage() {
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-heading text-[24px] font-bold leading-7.5 text-text-primary">
-                  {potion.nameJa}
+                  {nameJa}
                 </h1>
               </div>
-              <p className="font-mono-num text-[13px] text-text-secondary">{potion.nameEn}</p>
+              <p className="font-mono-num text-[13px] text-text-secondary">{nameEn}</p>
             </div>
           </div>
 
