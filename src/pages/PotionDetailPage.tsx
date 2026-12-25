@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Copy, Terminal, X } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { Badge } from "../components/Badge";
 import { BrewingFlow } from "../components/BrewingFlow";
+import { BrewingTree } from "../components/BrewingTree";
 import { ItemIcon } from "../components/ItemIcon";
 import { PotionCommandModal } from "../components/PotionCommandModal";
 import { getPotionDisplayNames } from "../data/format";
@@ -641,6 +642,28 @@ export function PotionDetailPage() {
                 </ul>
               </div>
             )}
+          </section>
+
+          {/* 醸造ツリー */}
+          <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-lowest p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-heading text-[20px] font-bold text-text-primary">醸造ツリー</h2>
+              <div className="flex flex-wrap items-center gap-2 text-[12px] font-bold">
+                <Link
+                  to={`/tree?focus=${potion.id}`}
+                  className="rounded-md border border-accent-primary/50 bg-accent-primary/10 px-2.5 py-1 text-accent-primary transition-colors duration-120 hover:bg-accent-primary hover:text-accent-primary-fg"
+                >
+                  専用ページで中心表示
+                </Link>
+                <Link
+                  to="/tree"
+                  className="rounded-md border border-outline-variant bg-surface-low px-2.5 py-1 text-text-secondary transition-colors duration-120 hover:border-accent-primary hover:text-text-primary"
+                >
+                  全ポーションを表示
+                </Link>
+              </div>
+            </div>
+            <BrewingTree focusPotionId={potion.id} defaultMode="focus" />
           </section>
         </div>
       </div>
