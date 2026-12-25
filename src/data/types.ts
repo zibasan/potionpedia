@@ -72,6 +72,7 @@ export interface Potion {
   canEnhance: boolean;
   variants: PotionVariantSpec[];
   introducedIn?: string;
+  command?: string;
 }
 
 export interface Ingredient {

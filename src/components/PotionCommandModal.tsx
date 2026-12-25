@@ -144,8 +144,48 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
 
         {/* コンテンツ */}
         <div className="flex flex-col gap-3 overflow-y-auto p-5">
-          {tab === "give"
-            ? potion.variants.map((variant) => {
+          {tab === "give" ? (
+            potion.command ? (
+              (() => {
+                const key = "give-custom";
+                const isCopied = copiedKey === key;
+                return (
+                  <div
+                    key={key}
+                    className="flex flex-col gap-2 rounded-md border border-outline-variant bg-surface-low p-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[13px] font-bold text-text-primary">入手コマンド</span>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(key, potion.command!)}
+                        className="inline-flex items-center gap-1 rounded-[5px] border border-outline-variant bg-surface-mid px-2.5 py-1 text-[12px] font-bold text-text-primary transition-colors duration-120 hover:border-accent-primary hover:text-accent-primary"
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-accent-primary" />
+                            <span>コピー完了</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>コピー</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                    <code className="block overflow-x-auto rounded-sm border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
+                      {`/give @s ${FORM_ITEM_IDS[form]}[potion_contents=${potion.command}]`}
+                    </code>
+                  </div>
+                );
+              })()
+            ) : potion.variants.length === 0 ? (
+              <p className="py-4 text-center text-[14px] text-text-secondary">
+                バリエーションはありません
+              </p>
+            ) : (
+              potion.variants.map((variant) => {
                 const contentId = getMinecraftPotionContentId(potion.id, variant.tier);
                 const cmd = `/give @s ${FORM_ITEM_IDS[form]}[potion_contents={potion:"${contentId}"}]`;
                 const key = `give-${form}-${variant.tier}`;
@@ -187,56 +227,59 @@ export function PotionCommandModal({ potion, isOpen, onClose }: PotionCommandMod
                   </div>
                 );
               })
-            : potion.variants.flatMap((variant) =>
-                potion.effectId.map((effectId) => {
-                  const duration = variant.durationSec.normal;
-                  const effectLevel = variant.effectLevels?.[effectId] ?? variant.level;
-                  const amp = Math.max(0, effectLevel - 1);
-                  const durationArg = duration === 0 ? "1" : String(duration ?? 30);
-                  const cmd = `/effect give @s ${effectId} ${durationArg} ${amp}`;
-                  const key = `effect-${variant.tier}-${effectId}`;
-                  const isCopied = copiedKey === key;
+            )
+          ) : (
+            potion.variants.flatMap((variant) =>
+              potion.effectId.map((effectId) => {
+                const duration = variant.durationSec.normal;
+                const effectLevel = variant.effectLevels?.[effectId] ?? variant.level;
+                const amp = Math.max(0, effectLevel - 1);
+                const durationArg = duration === 0 ? "1" : String(duration ?? 30);
+                const cmd = `/effect give @s ${effectId} ${durationArg} ${amp}`;
+                const key = `effect-${variant.tier}-${effectId}`;
+                const isCopied = copiedKey === key;
 
-                  return (
-                    <div
-                      key={key}
-                      className="flex flex-col gap-2 rounded-md border border-outline-variant bg-surface-low p-3"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2 text-[13px] font-bold text-text-primary">
-                          <span>{TIER_LABELS[variant.tier]}</span>
-                          <span className="font-mono-num text-[12px] text-accent-secondary">
-                            {effectId}
-                          </span>
-                          <span className="font-mono-num text-[12px] text-text-secondary">
-                            {variant.levelLabel} · {variant.durationLabel.normal}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleCopy(key, cmd)}
-                          className="inline-flex items-center gap-1 rounded-[5px] border border-outline-variant bg-surface-mid px-2.5 py-1 text-[12px] font-bold text-text-primary transition-colors duration-120 hover:border-accent-primary hover:text-accent-primary"
-                        >
-                          {isCopied ? (
-                            <>
-                              <Check className="h-3.5 w-3.5 text-accent-primary" />
-                              <span>コピー完了</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3.5 w-3.5" />
-                              <span>コピー</span>
-                            </>
-                          )}
-                        </button>
+                return (
+                  <div
+                    key={key}
+                    className="flex flex-col gap-2 rounded-md border border-outline-variant bg-surface-low p-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-[13px] font-bold text-text-primary">
+                        <span>{TIER_LABELS[variant.tier]}</span>
+                        <span className="font-mono-num text-[12px] text-accent-secondary">
+                          {effectId}
+                        </span>
+                        <span className="font-mono-num text-[12px] text-text-secondary">
+                          {variant.levelLabel} · {variant.durationLabel.normal}
+                        </span>
                       </div>
-                      <code className="block overflow-x-auto rounded-sm border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
-                        {cmd}
-                      </code>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(key, cmd)}
+                        className="inline-flex items-center gap-1 rounded-[5px] border border-outline-variant bg-surface-mid px-2.5 py-1 text-[12px] font-bold text-text-primary transition-colors duration-120 hover:border-accent-primary hover:text-accent-primary"
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-accent-primary" />
+                            <span>コピー完了</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>コピー</span>
+                          </>
+                        )}
+                      </button>
                     </div>
-                  );
-                }),
-              )}
+                    <code className="block overflow-x-auto rounded-sm border border-outline-variant/60 bg-canvas px-3 py-2 font-mono-num text-[12px] text-accent-primary">
+                      {cmd}
+                    </code>
+                  </div>
+                );
+              }),
+            )
+          )}
         </div>
       </div>
     </div>,

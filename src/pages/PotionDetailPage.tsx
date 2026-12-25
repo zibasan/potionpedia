@@ -357,99 +357,101 @@ export function PotionDetailPage() {
           {/* バリエーション比較テーブル */}
           <section className="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-lowest p-6">
             <h2 className="font-heading text-[20px] font-bold text-text-primary">
-              バリエーション比較（通常・スプラッシュ・残留）
+              バリエーション比較
             </h2>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-135 border-collapse text-left text-[14px]">
-                <thead>
-                  <tr className="border-b border-outline-variant text-[12px] font-bold text-text-secondary">
-                    <th className="py-2 pr-4">種類</th>
-                    <th className="py-2 px-4">効果レベル</th>
-                    <th
-                      className={`py-2 px-4 transition-colors duration-120 ${
-                        form === "normal"
-                          ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
-                          : ""
-                      }`}
-                    >
-                      通常
-                    </th>
-                    <th
-                      className={`py-2 px-4 transition-colors duration-120 ${
-                        form === "splash"
-                          ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
-                          : ""
-                      }`}
-                    >
-                      スプラッシュ
-                    </th>
-                    <th
-                      className={`py-2 px-4 transition-colors duration-120 ${
-                        form === "lingering"
-                          ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
-                          : ""
-                      }`}
-                    >
-                      残留
-                    </th>
-                    <th className="py-2 pl-4">備考</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {potion.variants.map((variant) => (
-                    <tr
-                      key={variant.tier}
-                      className="border-b border-outline-variant/50 last:border-b-0"
-                    >
-                      <td className="py-3 pr-4 font-bold text-text-primary">
-                        {TIER_LABELS[variant.tier]}
-                      </td>
-                      <td className="py-3 px-4 font-mono-num text-text-primary">
-                        {variant.levelLabel}
-                      </td>
-                      <td
-                        className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+            {potion.variants.length === 0 ? (
+              <p className="text-[14px] text-text-secondary">バリエーションはありません</p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-135 border-collapse text-left text-[14px]">
+                  <thead>
+                    <tr className="border-b border-outline-variant text-[12px] font-bold text-text-secondary">
+                      <th className="py-2 pr-4">種類</th>
+                      <th className="py-2 px-4">効果レベル</th>
+                      <th
+                        className={`py-2 px-4 transition-colors duration-120 ${
                           form === "normal"
-                            ? "bg-accent-primary/10 font-bold text-accent-primary"
-                            : "text-text-secondary"
+                            ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
+                            : ""
                         }`}
                       >
-                        {variant.durationLabel.normal}
-                      </td>
-                      <td
-                        className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                        通常
+                      </th>
+                      <th
+                        className={`py-2 px-4 transition-colors duration-120 ${
                           form === "splash"
-                            ? "bg-accent-primary/10 font-bold text-accent-primary"
-                            : "text-text-secondary"
+                            ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
+                            : ""
                         }`}
                       >
-                        {variant.durationLabel.splash}
-                      </td>
-                      <td
-                        className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                        スプラッシュ
+                      </th>
+                      <th
+                        className={`py-2 px-4 transition-colors duration-120 ${
                           form === "lingering"
-                            ? "bg-accent-primary/10 font-bold text-accent-primary"
-                            : "text-text-secondary"
+                            ? "rounded-t-sm bg-accent-primary/15 text-accent-primary"
+                            : ""
                         }`}
                       >
-                        {variant.durationLabel.lingering}
-                      </td>
-                      <td className="py-3 pl-4 text-[13px] text-text-secondary">
-                        {variant.note ?? "—"}
-                      </td>
+                        残留
+                      </th>
+                      <th className="py-2 pl-4">備考</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {potion.variants.map((variant) => (
+                      <tr
+                        key={variant.tier}
+                        className="border-b border-outline-variant/50 last:border-b-0"
+                      >
+                        <td className="py-3 pr-4 font-bold text-text-primary">
+                          {TIER_LABELS[variant.tier]}
+                        </td>
+                        <td className="py-3 px-4 font-mono-num text-text-primary">
+                          {variant.levelLabel}
+                        </td>
+                        <td
+                          className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                            form === "normal"
+                              ? "bg-accent-primary/10 font-bold text-accent-primary"
+                              : "text-text-secondary"
+                          }`}
+                        >
+                          {variant.durationLabel.normal}
+                        </td>
+                        <td
+                          className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                            form === "splash"
+                              ? "bg-accent-primary/10 font-bold text-accent-primary"
+                              : "text-text-secondary"
+                          }`}
+                        >
+                          {variant.durationLabel.splash}
+                        </td>
+                        <td
+                          className={`py-3 px-4 font-mono-num transition-colors duration-120 ${
+                            form === "lingering"
+                              ? "bg-accent-primary/10 font-bold text-accent-primary"
+                              : "text-text-secondary"
+                          }`}
+                        >
+                          {variant.durationLabel.lingering}
+                        </td>
+                        <td className="py-3 pl-4 text-[13px] text-text-secondary">
+                          {variant.note ?? "—"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
 
           {/* 醸造レシピ */}
           <section className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface-lowest p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-[20px] font-bold text-text-primary">
-                醸造レシピ（基本ルート）
-              </h2>
+              <h2 className="font-heading text-[20px] font-bold text-text-primary">醸造レシピ</h2>
               <span className="font-mono-num text-[12px] text-text-secondary">
                 工程時間: 20秒 / 工程
               </span>
@@ -499,6 +501,16 @@ export function PotionDetailPage() {
             <h2 className="font-heading text-[20px] font-bold text-text-primary">
               バリエーションと派生ポーション
             </h2>
+
+            {!modifiers.extendIngredient &&
+              !modifiers.enhanceIngredient &&
+              !modifiers.splashIngredient &&
+              !modifiers.lingeringIngredient &&
+              derivedRecipes.length === 0 && (
+                <p className="text-[14px] text-text-secondary">
+                  該当するポーションが見つかりません
+                </p>
+              )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {modifiers.extendIngredient && (
