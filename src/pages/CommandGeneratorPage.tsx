@@ -118,13 +118,6 @@ export function CommandGeneratorPage() {
     [potions, potionId],
   );
 
-  // ポーション変更時に利用不可のティアが選ばれていたら基本へ戻す
-  useEffect(() => {
-    if (!selectedPotion) return;
-    if (tier === "extended" && !selectedPotion.canExtend) setTier("base");
-    if (tier === "enhanced" && !selectedPotion.canEnhance) setTier("base");
-  }, [selectedPotion, tier]);
-
   // 編集中エントリ（選択UIDがなければ先頭）
   const activeEntry = useMemo(
     () => customEffects.find((e) => e.uid === selectedUid) ?? customEffects[0],
@@ -385,7 +378,13 @@ export function CommandGeneratorPage() {
                 <select
                   id="cmd-potion"
                   value={potionId}
-                  onChange={(e) => setPotionId(e.target.value)}
+                  onChange={(e) => {
+                    const nextPotionId = e.target.value;
+                    const nextPotion = potions.find((p) => p.id === nextPotionId);
+                    setPotionId(nextPotionId);
+                    if (tier === "extended" && !nextPotion?.canExtend) setTier("base");
+                    if (tier === "enhanced" && !nextPotion?.canEnhance) setTier("base");
+                  }}
                   className="w-full rounded-md border border-outline-variant bg-surface-low px-3 py-2 text-[14px] text-text-primary focus:border-accent-primary focus:outline-none"
                 >
                   {potions
