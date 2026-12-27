@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FlaskConical, Network, Package } from "lucide-react";
+import { FlaskConical, Network, Package, Terminal } from "lucide-react";
 import { NavLink, Link } from "react-router-dom";
 import { EDITION_META } from "../data/types";
 import { Badge } from "./Badge";
@@ -70,6 +70,19 @@ export function Layout({ children }: LayoutProps) {
             >
               <Network className="h-4 w-4" />
               <span>醸造ツリー</span>
+            </NavLink>
+            <NavLink
+              to="/command"
+              className={({ isActive }) =>
+                `flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[14px] font-bold transition-colors duration-120 ${
+                  isActive
+                    ? "bg-accent-primary text-accent-primary-fg"
+                    : "text-text-secondary hover:bg-surface-mid hover:text-text-primary"
+                }`
+              }
+            >
+              <Terminal className="h-4 w-4" />
+              <span>コマンド生成</span>
             </NavLink>
           </nav>
         </div>
