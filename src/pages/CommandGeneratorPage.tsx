@@ -246,8 +246,7 @@ export function CommandGeneratorPage() {
           </h1>
         </div>
         <p className="text-[14px] text-text-secondary">
-          Minecraft Java Edition 向けの /give
-          ポーションコマンドを生成してワンクリックでコピーできる。
+          ポーションの入手コマンドを生成できます
         </p>
       </div>
 
